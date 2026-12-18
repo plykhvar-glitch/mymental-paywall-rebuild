@@ -303,6 +303,32 @@ q{quotes:"“" "”"}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.wall .row{animation:none}}
 
+
+.ads3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.ac{background:var(--card);border:1px solid rgba(152,117,250,.35);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ac.mary{border-color:rgba(244,163,199,.4)}
+.ac .vid{position:relative;aspect-ratio:9/12;background:#000}
+.ac video{width:100%;height:100%;object-fit:cover;display:block}
+.ac .tag{position:absolute;left:10px;top:10px;font:600 10px/1 var(--sans);letter-spacing:.08em;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:7px}
+.ac .who{display:flex;align-items:center;gap:8px;padding:16px 18px 0;font-size:12px;color:var(--mute)}
+.ac .who img{width:24px;height:24px;border-radius:50%}
+.ac .hook{font:400 22px/1.2 var(--serif);padding:10px 18px 0;flex:1}
+.ac .arrow{margin:14px 18px 0;font-size:14px;color:var(--mute2);background:rgba(152,117,250,.12);border-radius:12px;padding:10px 12px}
+.ac.mary .arrow{background:rgba(244,163,199,.12)}
+.ac .arrow b{color:#fff;font-weight:600}
+.ac .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px 18px;font-size:13px}
+.ac .thumbs{padding:6px 10px;font-size:12px}
+.ac .lnk{color:var(--acc);font-weight:600;font-size:14px;white-space:nowrap}
+.ac.mary .lnk{color:var(--pw-pink)}
+@media(max-width:900px){.ads3{grid-template-columns:1fr}.ac .vid{aspect-ratio:4/3}}
+.proofs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.proofs span{font-size:13px;color:var(--mute2);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.proofs span:before{content:"✓ ";color:var(--acc)}
+.onums{display:flex;justify-content:center;gap:56px;margin:8px 0 28px;flex-wrap:wrap}
+.onums b{display:block;font:400 56px/1 var(--serif);color:var(--acc)}
+.onums span{font-size:14px;color:var(--mute2)}
+.idea p.sh{display:none}
+
 /* ═════ phone screens (their app) — prefix p- only ═════ */
 .scr-host{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--pw-bg);color:var(--pw-ink);font-family:-apple-system,'SF Pro Text','Inter',system-ui,sans-serif;color-scheme:only dark}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column}
@@ -496,75 +522,37 @@ q{quotes:"“" "”"}
     </section>
     <section class="s" id="ads">
       <div class="kick">Your ads</div>
-      <h2>Three promises carry your Meta spend. <span class="m">Each one deserves its own paywall.</span></h2>
-      <p class="sub">We grouped the ads in the Meta Ad Library by what they promise. Each card plays the real ad. Every one of them sends people to your web quiz first, then into the app and its paywall.</p>
-      <div class="ads">
-        <article class="rv adc mary">
-          <div class="vid"><video src="img/ad-mary.mp4" poster="img/ad-mary.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
-          <div class="body">
-            <div class="who"><img src="img/mary-av.png" alt=""><div><div class="nm">Mary from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Nov 9 – 24, 2026 · story ad</div></div></div>
-            <div class="hook">“If he said it’s over. If he told you he’s done.”</div>
-            <div class="cap">Relationship · for women · win him back</div>
-            <dl class="rows">
-              <dt>The promise</dt><dd><b>Get him back, with a plan for what actually happened.</b></dd>
-              <dt>Today it lands on</dt><dd>Your web quiz at quiz.mymentalapp.com, then Mary’s paywall: <i>“attract a strong man of your choice.”</i></dd>
-              <dt>In the rebuild</dt><dd>Mary’s paywall opens on <b>“Get your ex back”</b>, the goal your site already offers under Mary.</dd>
-            </dl>
-            <div class="foot"><span class="thumbs">6 versions of this story ran in November</span><button class="btn ghost" data-adopen="0">Open Mary’s “ex” paywall →</button></div>
-          </div>
+      <h2>Three promises carry your Meta spend. <span class="m">Each gets its own paywall.</span></h2>
+      <div class="ads3">
+        <article class="rv ac mary">
+          <div class="vid"><video src="img/ad-mary.mp4" poster="img/ad-mary.jpg" autoplay muted loop playsinline></video><span class="tag">META · NOV 2026</span></div>
+          <div class="who"><img src="img/mary-av.png" alt=""><span>Mary from MyMental AI GURU</span></div>
+          <div class="hook">“If he said it’s over.”</div>
+          <div class="arrow">Paywall → <b>Get your ex back.</b></div>
+          <div class="foot"><span class="thumbs">6 versions · Nov 2026</span><button class="lnk" data-adopen="0">Open it →</button></div>
         </article>
-        <article class="rv adc">
-          <div class="vid"><video src="img/ad-space.mp4" poster="img/ad-space.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
-          <div class="body">
-            <div class="who"><img src="img/sageo-av.png" alt=""><div><div class="nm">Marcus from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Feb – Dec 2026 · your biggest group</div></div></div>
-            <div class="hook">“💔 Still thinking about your ex? It’s not too late to fix things.”</div>
-            <div class="cap">Relationship · for men · win her back</div>
-            <div class="langs"><span>EN</span><span>ES</span><span>TR</span><span>IT</span><span>DE</span><span>FR</span><span>CS</span><span>JA</span></div>
-            <dl class="rows">
-              <dt>The promise</dt><dd><b>A personalized plan to bring love back, real changes in one week.</b></dd>
-              <dt>Today it lands on</dt><dd>Your web quiz at quiz.mymentalapp.com (/my-mental-quiz_2 and its -es and -tr versions), then the app.</dd>
-              <dt>In the rebuild</dt><dd>Sageo’s paywall opens on <b>“Make her miss you again.”</b>, the ad’s own words, and leads with Evan’s story from your site.</dd>
-            </dl>
-            <div class="foot"><span class="thumbs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>up to 42 ads use one creative</span><button class="btn ghost" data-adopen="1">Open Sageo’s “ex” paywall →</button></div>
-          </div>
+        <article class="rv ac">
+          <div class="vid"><video src="img/ad-space.mp4" poster="img/ad-space.jpg" autoplay muted loop playsinline></video><span class="tag">META · FEB – DEC 2026</span></div>
+          <div class="who"><img src="img/sageo-av.png" alt=""><span>Marcus from MyMental AI GURU</span></div>
+          <div class="hook">“💔 Still thinking about your ex?”</div>
+          <div class="arrow">Paywall → <b>Make her miss you again.</b></div>
+          <div class="foot"><span class="thumbs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg> up to 42 ads · 8 languages</span><button class="lnk" data-adopen="1">Open it →</button></div>
         </article>
-        <article class="rv adc">
-          <div class="vid"><video src="img/ad-men87.mp4" poster="img/ad-men87.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
-          <div class="body">
-            <div class="who"><img src="img/sageo-av.png" alt=""><div><div class="nm">Marcus from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Jul – Oct 2026 · EN, ES</div></div></div>
-            <div class="hook">“87% of men say intimacy starts changing once they stop guessing.”</div>
-            <div class="cap">Relationship · for men · in a relationship</div>
-            <dl class="rows">
-              <dt>The promise</dt><dd><b>Rekindle the relationship he’s already in.</b></dd>
-              <dt>Today it lands on</dt><dd>quiz.mymentalapp.com/sageo — <i>“Get a personalized plan to rekindle your relationship”</i> — then the app.</dd>
-              <dt>In the rebuild</dt><dd>Sageo’s paywall opens on <b>“Rebuild desire, without pressure.”</b>, your site’s “Reconnect emotionally and physically” goal.</dd>
-            </dl>
-            <div class="foot"><span class="thumbs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>up to 15 ads use one creative</span><button class="btn ghost" data-adopen="2">Open Sageo’s “desire” paywall →</button></div>
-          </div>
+        <article class="rv ac">
+          <div class="vid"><video src="img/ad-men87.mp4" poster="img/ad-men87.jpg" autoplay muted loop playsinline></video><span class="tag">META · JUL – OCT 2026</span></div>
+          <div class="who"><img src="img/sageo-av.png" alt=""><span>Marcus from MyMental AI GURU</span></div>
+          <div class="hook">“87% of men say intimacy starts changing once they stop guessing.”</div>
+          <div class="arrow">Paywall → <b>Rebuild desire, without pressure.</b></div>
+          <div class="foot"><span class="thumbs"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg> up to 15 ads · EN, ES</span><button class="lnk" data-adopen="2">Open it →</button></div>
         </article>
       </div>
-      <p class="adsfoot">When someone installs from one of these campaigns, Adapty reads the campaign (from your attribution, or the quiz goal passed in as a user attribute) and opens the paywall built for that promise. Everyone else keeps today’s paywall.</p>
     </section>
 
-    <section class="s">
-      <div class="what">
-        <div>
-          <div class="kick">What this is</div>
-          <h2>One paywall per promise. <span class="m">Same Gurus, same prices, same screen.</span></h2>
-          <p>Adapty powers 30,000+ apps. Nearly 500 apps build in Flow Builder, and millions of dollars pass through it every month. We read your ads, went through your onboarding as a woman who picked Mary, and rebuilt the paywall three ways: one for each promise your ads make.</p>
-
-        </div>
-        <div class="notes">
-          <div class="note"><div class="t"><span>01</span>Your design, not ours</div><p>Your #131519 paywall with the pink glow, the Mary card with the green online dot, your eye / magnet / pin / target icons, your pink-ringed plan cards with the green −50% tags, your Gentium headlines.</p></div>
-          <div class="note"><div class="t"><span>02</span>Your prices, as published</div><p>€29.99 for the first month then €59.99, €34.99 then €84.99, €54.99 then €127.99. The same as your paywall and mymentalapp.com. No invented trial, discount or timer.</p></div>
-          <div class="note"><div class="t"><span>03</span>Buildable in Flow Builder today</div><p>Every proposed screen uses elements Flow Builder already ships: plan list, icon list, social proof, review, docked footer. No custom code. You may have tested some of this already; tell us and we’ll drop it.</p></div>
-        </div>
-      </div>
-    </section>
 
     <section class="s rv" id="ideas">
       <div class="kick">The five ideas</div>
       <h2>What to change on the paywall, <span class="m">in the order we’d test it.</span></h2>
+      <div class="proofs"><span>Your design, not ours</span><span>Your prices, as published</span><span>Buildable in Flow Builder today</span></div>
       <div class="ideas" id="idea-rows"></div>
     </section>
 
@@ -572,28 +560,19 @@ q{quotes:"“" "”"}
       <div class="kick">Also spotted</div>
       <h2>Not one of the five, <span class="m">but worth fixing this week.</span></h2>
       <div class="spot">
-        <div class="sp"><div class="lab">Plan names</div><h4>One plan, three names</h4><p>The paywall says <i>“€29.99 for 1 month”</i>. mymentalapp.com sells the same price as a <i>“4-week plan… every 4 weeks”</i>. In the App Store, the €59.99 product is called <i>“Full access for 1 week.”</i></p><p class="fix">Pick one period and use it everywhere, store product names included. A 4-week plan called “1 month” is the kind of thing App Review asks about.</p></div>
-        <div class="sp"><div class="lab">App Store</div><h4>A 1.0★ rating on 3 ratings</h4><p>The US listing shows 1.0 from 3 ratings; Germany shows 1.0 from 2. Every person who searches you instead of clicking an ad sees it first.</p><p class="fix">Ask for a rating after a good moment, like the first plan Mary or Sageo builds. A handful of happy users replaces the 1.0 within weeks.</p></div>
-        <div class="sp"><div class="lab">Unused products</div><h4>A yearly plan nobody sees</h4><p>Your App Store lists <i>“Full access for 1 year”</i> at €69.90 and €79.99, plus <i>“Forever”</i> at €99.99. The paywall shows none of them.</p><p class="fix">Worth one test: a yearly card next to the 6-month plan. People working on a marriage think in years, not months.</p></div>
+        <div class="sp"><div class="lab">Plan names</div><h4>One plan, three names</h4><p>“1 month” in the app, “4-week plan” on your site, “Full access for 1 week” in the App Store. Pick one.</p></div>
+        <div class="sp"><div class="lab">App Store</div><h4>1.0★ from 3 ratings</h4><p>Everyone who searches you sees it first. Ask for a rating after Mary or Sageo builds the first plan.</p></div>
+        <div class="sp"><div class="lab">Unused products</div><h4>A yearly plan nobody sees</h4><p>€69.90 and €79.99 yearly, €99.99 Forever: in the store, not on the paywall. Worth one test.</p></div>
       </div>
     </section>
 
-    <section class="s rv">
-      <div class="kick">Potential outcome</div>
-      <h2>Start with the headline. <span class="m">It’s the smallest change with the biggest range.</span></h2>
-      <div class="outc">
-        <div class="ocard"><img src="img/couple.jpg" alt=""><div class="eyebrow">Run together</div><div class="t">Three paywalls that answer the ad, with your own proof next to the button.</div><div class="nums"><div><b>+15–20%</b><span>purchases, from the goal-named paywall</span></div><div><b>+5–10%</b><span>ARPU, from the Best value badge</span></div></div><div class="c">Adapty’s ranges across subscription apps, not measured lift for MyMental.</div></div>
-        <div class="docs">
-          <div class="doc"><div class="k">Do this week</div><p>Fix the broken price line under “Start my plan” and give the 1-month plan one name across the paywall, the site and the App Store.</p></div>
-          <div class="doc"><div class="k">Then</div><p>Ship three paywall variants in Flow Builder: Mary · ex, Sageo · ex, Sageo · desire. Route each Meta campaign to its own.</p></div>
-          <div class="doc"><div class="k">And measure</div><p>Purchases per install by campaign, and the share of the 6-month plan. Keep today’s paywall as the control.</p></div>
-        </div>
-      </div>
-    </section>
   </div>
 
   <div class="endcta">
-    <h2>See the three paywalls <span class="m">on three phones, side by side.</span></h2>
+    <div class="kick">Potential outcome</div>
+    <div class="onums"><div><b>+15–20%</b><span>purchases, from a paywall that answers the ad</span></div><div><b>+5–10%</b><span>ARPU, from the Best value badge</span></div></div>
+    <p style="font-size:13px;color:var(--mute);margin:-14px 0 26px">Adapty’s ranges across subscription apps, not measured lift for MyMental.</p>
+    <h2>See the three paywalls <span class="m">side by side.</span></h2>
     <div class="row"><button class="btn pri" data-open="proto">Open the prototype</button><a class="btn ghost" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
   </div>
   <div class="wrap fn">
@@ -636,7 +615,7 @@ q{quotes:"“" "”"}
 <div class="toast" id="toast"></div>
 
 <script>
-var BUILD='b6';
+var BUILD='b7';
 (function(){if(location.protocol.indexOf('http')!==0)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!sessionStorage.getItem('mm-r-'+m[1])){sessionStorage.setItem('mm-r-'+m[1],1);var q=new URLSearchParams(location.search);q.set('v',m[1]);location.replace(location.pathname+'?'+q+location.hash)}}).catch(function(){})})();
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 var TH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>';
@@ -692,11 +671,11 @@ var STEPS=[{id:'ad',t:'The ad',cap:'Each phone starts on the Meta ad that brough
  {id:'today',t:'Today',cap:'<b>Your paywall today</b>, as we reached it on Mary’s path: “attract a strong man of your choice.” We didn’t reach Sageo’s paywall, so all three phones show Mary’s.',today:true},
  {id:'pw',t:'Your paywall',cap:'<b>Proposed.</b> Each phone opens on the paywall its ad promised. Change the goal under a phone, tap a plan, scroll.'}];
 var IDEAS=[
- {t:'Open the paywall on the ad’s promise',p:'Today Mary’s paywall says “attract a strong man of your choice”, even for a woman whose ad began “If he said it’s over.” Proposed: one headline per ad, in the ad’s own words: “Get your ex back.”, “Make her miss you again.”, “Rebuild desire, without pressure.”',o:'CR +15–20%',st:2,hl:'head',kept:'Kept: the Guru card, the glow, the Gentium headline.'},
- {t:'Put your 94% next to the button',p:'Your Guru picker shows “94% · 15,532 men started” and “92% · 18,712 women started”. The paywall shows nothing. Proposed: that line under the headline, plus Evan’s or Daniel’s words from your site where they match the ad.',o:'CR +10–15%',st:2,hl:'proof',kept:'Kept: your thumbs-up pill, as it looks on the picker.'},
- {t:'Mark the 6-month plan “Best value”',p:'mymentalapp.com marks the €54.99 plan “Best value”. The app shows three equal cards. Proposed: the same badge on the 6-month card; the 1-month plan stays pre-selected.',o:'CR +5–12% · ARPU +5–10%',st:2,hl:'plans',kept:'Kept: your three plans, prices and green discount tags.'},
- {t:'Fix the price line under “Start my plan”',p:'It reads “€29.99 for the first {1, plural, =1{1 month} other{1 1}}, then 59,99 €/month”, and the Mary card shows the same raw code. Proposed: “€29.99 for the first month, then €59.99/month. Auto-renews; cancel anytime.”',o:'CR +3–8%',st:2,hl:'legal',kept:'Kept: your terms, privacy and restore links.'},
- {t:'Lead with the work that fits the goal',p:'“What you’ll work on with Mary” lists Clarity, Magnetism, Dating Strategy: right for meeting someone new, wrong for winning someone back. Proposed: the same four rows, rewritten for the goal, with your icons.',o:'CR +3–8%',st:2,hl:'bens',kept:'Kept: your four icons and “Your Goal” wording.'}];
+ {t:'Open the paywall on the ad’s promise',s:'“Get your ex back.” instead of “attract a strong man of your choice”.',p:'Today Mary’s paywall says “attract a strong man of your choice”, even for a woman whose ad began “If he said it’s over.” Proposed: one headline per ad, in the ad’s own words: “Get your ex back.”, “Make her miss you again.”, “Rebuild desire, without pressure.”',o:'CR +15–20%',st:2,hl:'head',kept:'Kept: the Guru card, the glow, the Gentium headline.'},
+ {t:'Put your 94% next to the button',s:'Your own “94% · 15,532 men started”, plus a review from your site.',p:'Your Guru picker shows “94% · 15,532 men started” and “92% · 18,712 women started”. The paywall shows nothing. Proposed: that line under the headline, plus Evan’s or Daniel’s words from your site where they match the ad.',o:'CR +10–15%',st:2,hl:'proof',kept:'Kept: your thumbs-up pill, as it looks on the picker.'},
+ {t:'Mark the 6-month plan “Best value”',s:'As on mymentalapp.com. The 1-month plan stays pre-selected.',p:'mymentalapp.com marks the €54.99 plan “Best value”. The app shows three equal cards. Proposed: the same badge on the 6-month card; the 1-month plan stays pre-selected.',o:'CR +5–12% · ARPU +5–10%',st:2,hl:'plans',kept:'Kept: your three plans, prices and green discount tags.'},
+ {t:'Fix the price line under “Start my plan”',s:'It shows raw code today: “{1, plural, =1{1 month} other{1 1}}”.',p:'It reads “€29.99 for the first {1, plural, =1{1 month} other{1 1}}, then 59,99 €/month”, and the Mary card shows the same raw code. Proposed: “€29.99 for the first month, then €59.99/month. Auto-renews; cancel anytime.”',o:'CR +3–8%',st:2,hl:'legal',kept:'Kept: your terms, privacy and restore links.'},
+ {t:'Lead with the work that fits the goal',s:'Clarity, next move, magnetism, written for winning someone back.',p:'“What you’ll work on with Mary” lists Clarity, Magnetism, Dating Strategy: right for meeting someone new, wrong for winning someone back. Proposed: the same four rows, rewritten for the goal, with your icons.',o:'CR +3–8%',st:2,hl:'bens',kept:'Kept: your four icons and “Your Goal” wording.'}];
 
 /* ── per-phone state ── */
 var COL=PH.map(function(p){return {scr:'ad',goal:p.goal,plan:0}});
@@ -782,7 +761,7 @@ $('#trio').addEventListener('click',function(e){var col=e.target.closest('.col')
 $$('#theme button').forEach(function(b){b.onclick=function(){THEME=b.dataset.t;$$('#theme button').forEach(function(x){x.classList.toggle('on',x===b)});$$('.phone').forEach(function(p){p.classList.toggle('lt',THEME==='lt')});if(THEME==='lt')toast('Light mode is approximated from your onboarding’s light screens.')}});
 
 /* ── ideas ── */
-function ideaRows(){$('#idea-rows').innerHTML=IDEAS.map(function(d,n){return '<button class="idea" data-n="'+n+'"><span class="no">0'+(n+1)+'</span><span><h3>'+d.t+'</h3><p>'+d.p+'</p><span class="oc">'+d.o+'</span></span><span class="go">See it on the phones →</span></button>'}).join('');
+function ideaRows(){$('#idea-rows').innerHTML=IDEAS.map(function(d,n){return '<button class="idea" data-n="'+n+'"><span class="no">0'+(n+1)+'</span><span><h3>'+d.t+'</h3><p>'+d.s+'</p><span class="oc">'+d.o+'</span></span><span class="go">See it on the phones →</span></button>'}).join('');
  $('#icards').innerHTML=IDEAS.map(function(d,n){return '<button class="ic" data-n="'+n+'"><div class="k">Idea '+(n+1)+' of 5 <span>On step '+(d.st+1)+' · '+STEPS[d.st].t+'</span></div><h4>'+d.t+'</h4><p>'+d.p+'</p><span class="oc">'+d.o+'</span><div class="kept">'+d.kept+'</div></button>'}).join('');
  $$('.idea,.ic').forEach(function(b){b.onclick=function(){showIdea(+b.dataset.n)}})}
 var IDEA=null;
