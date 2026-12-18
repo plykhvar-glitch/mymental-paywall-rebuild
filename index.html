@@ -258,6 +258,51 @@ q{quotes:"“" "”"}
 .toast{position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-20px);opacity:0;z-index:99;background:#fff;color:#111;font:500 14px/1.35 var(--sans);padding:12px 18px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:all .3s;max-width:92vw;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+/* ── ad wall ── */
+.wall{position:relative;margin:16px 12px 0;border-radius:24px;overflow:hidden;height:560px;background:#0E0F12;isolation:isolate}
+.wall .rows{position:absolute;inset:-20px 0;display:flex;flex-direction:column;gap:10px;transform:rotate(-4deg) scale(1.08)}
+.wall .row{display:flex;gap:10px;width:max-content;animation:wmove 90s linear infinite}
+.wall .row.r2{animation-direction:reverse;animation-duration:110s}
+.wall .row.r3{animation-duration:100s}
+.wall .row img{width:104px;height:185px;object-fit:cover;border-radius:12px;display:block;filter:saturate(.85)}
+@keyframes wmove{to{transform:translateX(-50%)}}
+.wall:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(55% 60% at 50% 50%,rgba(14,15,18,.92),rgba(14,15,18,.55) 70%,rgba(14,15,18,.25))}
+.wall .over{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
+.wall h2{max-width:760px;margin:0 auto}
+.wall .langs2{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px;max-width:820px}
+.wall .lc{font:600 12px/1 var(--sans);letter-spacing:.06em;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--mute2);transition:all .25s}
+.wall .lc.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.wall .say{font:400 30px/1.25 var(--serif);color:#fff;margin-top:22px;min-height:76px;max-width:760px;transition:opacity .35s}
+.wall .src2{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.wall{height:560px}.wall h2{font-size:30px}.wall .say{font-size:21px;min-height:56px}}
+/* ── promise journey ── */
+.jr{margin-top:40px;position:relative}
+.jr .track{position:absolute;left:6%;right:6%;top:132px;height:2px;background:rgba(255,255,255,.1);z-index:0}
+.jr .track i{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,#F4A3C7,#9875FA 60%,#F87171);transition:width 2.4s cubic-bezier(.3,.7,.2,1)}
+.jr .steps2{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;z-index:1}
+.js{opacity:.25;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.jr.go .js{opacity:1;transform:none}
+.jr.go .js:nth-child(2){transition-delay:.6s}.jr.go .js:nth-child(3){transition-delay:1.2s}.jr.go .js:nth-child(4){transition-delay:1.8s}
+.js .th{height:264px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);position:relative}
+.js .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.js .th.qz{display:flex;flex-direction:column;justify-content:center;padding:22px;background:linear-gradient(160deg,#F8F8F8,#ECE9F6);color:#111}
+.js .th.qz small{font:600 11px var(--sans);letter-spacing:.1em;color:#6639F6}
+.js .th.qz b{font:400 22px/1.2 var(--serif);margin-top:10px}
+.js .th.qz span{font-size:13px;color:#555;margin-top:10px}
+.js .th.qz .bt{margin-top:16px;align-self:flex-start;background:#E8408D;color:#fff;font:600 13px var(--sans);padding:9px 14px;border-radius:999px}
+.js .k{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:16px}
+.js .q{font:400 20px/1.25 var(--serif);margin-top:8px}
+.js .ex{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:600 12px/1 var(--sans);padding:7px 10px;border-radius:999px}
+.js .ex.y{background:rgba(74,222,128,.14);color:#4ADE80}
+.js .ex.n{background:rgba(248,113,113,.14);color:#F87171}
+.js .ex.n s{opacity:.8}
+@media(max-width:900px){.jr .steps2{grid-template-columns:1fr 1fr}.jr .track{display:none}}
+/* ── reveal ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.wall .row{animation:none}}
+
 /* ═════ phone screens (their app) — prefix p- only ═════ */
 .scr-host{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--pw-bg);color:var(--pw-ink);font-family:-apple-system,'SF Pro Text','Inter',system-ui,sans-serif;color-scheme:only dark}
 .scr{position:absolute;inset:0;display:flex;flex-direction:column}
@@ -416,12 +461,23 @@ q{quotes:"“" "”"}
   </header>
 
   <div class="strip">
-    <div class="stat"><div class="n">~2,400</div><div class="l">ads in the Meta Ad Library that send people to quiz.mymentalapp.com</div></div>
+    <div class="stat"><div class="n">~<span class="cnt" data-to="2400">2,400</span></div><div class="l">ads in the Meta Ad Library that send people to quiz.mymentalapp.com</div></div>
     <div class="stat"><div class="n">8</div><div class="l">languages the <i>“Still thinking about your ex?”</i> ad runs in, from English to Japanese</div></div>
-    <div class="stat"><div class="n">34,244 <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>94% · 92%</span></div><div class="l">people started with Sageo or Mary, as your Guru picker shows. The paywall never mentions it.</div></div>
+    <div class="stat"><div class="n"><span class="cnt" data-to="34244">34,244</span> <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>94% · 92%</span></div><div class="l">people started with Sageo or Mary, as your Guru picker shows. The paywall never mentions it.</div></div>
     <div class="stat gap"><div class="n">0</div><div class="l">times the word “ex” appears on Mary’s paywall today</div></div>
   </div>
 
+
+  <section class="wall" aria-label="Your Meta creatives">
+    <div class="rows"><div class="row r1"><img src="img/wall/00.jpg" alt="" loading="lazy"><img src="img/wall/01.jpg" alt="" loading="lazy"><img src="img/wall/02.jpg" alt="" loading="lazy"><img src="img/wall/03.jpg" alt="" loading="lazy"><img src="img/wall/04.jpg" alt="" loading="lazy"><img src="img/wall/05.jpg" alt="" loading="lazy"><img src="img/wall/06.jpg" alt="" loading="lazy"><img src="img/wall/07.jpg" alt="" loading="lazy"><img src="img/wall/08.jpg" alt="" loading="lazy"><img src="img/wall/09.jpg" alt="" loading="lazy"><img src="img/wall/10.jpg" alt="" loading="lazy"><img src="img/wall/11.jpg" alt="" loading="lazy"><img src="img/wall/12.jpg" alt="" loading="lazy"><img src="img/wall/13.jpg" alt="" loading="lazy"><img src="img/wall/14.jpg" alt="" loading="lazy"><img src="img/wall/15.jpg" alt="" loading="lazy"><img src="img/wall/00.jpg" alt="" loading="lazy"><img src="img/wall/01.jpg" alt="" loading="lazy"><img src="img/wall/02.jpg" alt="" loading="lazy"><img src="img/wall/03.jpg" alt="" loading="lazy"><img src="img/wall/04.jpg" alt="" loading="lazy"><img src="img/wall/05.jpg" alt="" loading="lazy"><img src="img/wall/06.jpg" alt="" loading="lazy"><img src="img/wall/07.jpg" alt="" loading="lazy"><img src="img/wall/08.jpg" alt="" loading="lazy"><img src="img/wall/09.jpg" alt="" loading="lazy"><img src="img/wall/10.jpg" alt="" loading="lazy"><img src="img/wall/11.jpg" alt="" loading="lazy"><img src="img/wall/12.jpg" alt="" loading="lazy"><img src="img/wall/13.jpg" alt="" loading="lazy"><img src="img/wall/14.jpg" alt="" loading="lazy"><img src="img/wall/15.jpg" alt="" loading="lazy"></div><div class="row r2"><img src="img/wall/16.jpg" alt="" loading="lazy"><img src="img/wall/17.jpg" alt="" loading="lazy"><img src="img/wall/18.jpg" alt="" loading="lazy"><img src="img/wall/19.jpg" alt="" loading="lazy"><img src="img/wall/20.jpg" alt="" loading="lazy"><img src="img/wall/21.jpg" alt="" loading="lazy"><img src="img/wall/22.jpg" alt="" loading="lazy"><img src="img/wall/23.jpg" alt="" loading="lazy"><img src="img/wall/24.jpg" alt="" loading="lazy"><img src="img/wall/25.jpg" alt="" loading="lazy"><img src="img/wall/26.jpg" alt="" loading="lazy"><img src="img/wall/27.jpg" alt="" loading="lazy"><img src="img/wall/28.jpg" alt="" loading="lazy"><img src="img/wall/29.jpg" alt="" loading="lazy"><img src="img/wall/30.jpg" alt="" loading="lazy"><img src="img/wall/31.jpg" alt="" loading="lazy"><img src="img/wall/16.jpg" alt="" loading="lazy"><img src="img/wall/17.jpg" alt="" loading="lazy"><img src="img/wall/18.jpg" alt="" loading="lazy"><img src="img/wall/19.jpg" alt="" loading="lazy"><img src="img/wall/20.jpg" alt="" loading="lazy"><img src="img/wall/21.jpg" alt="" loading="lazy"><img src="img/wall/22.jpg" alt="" loading="lazy"><img src="img/wall/23.jpg" alt="" loading="lazy"><img src="img/wall/24.jpg" alt="" loading="lazy"><img src="img/wall/25.jpg" alt="" loading="lazy"><img src="img/wall/26.jpg" alt="" loading="lazy"><img src="img/wall/27.jpg" alt="" loading="lazy"><img src="img/wall/28.jpg" alt="" loading="lazy"><img src="img/wall/29.jpg" alt="" loading="lazy"><img src="img/wall/30.jpg" alt="" loading="lazy"><img src="img/wall/31.jpg" alt="" loading="lazy"></div><div class="row r3"><img src="img/wall/32.jpg" alt="" loading="lazy"><img src="img/wall/33.jpg" alt="" loading="lazy"><img src="img/wall/34.jpg" alt="" loading="lazy"><img src="img/wall/35.jpg" alt="" loading="lazy"><img src="img/wall/36.jpg" alt="" loading="lazy"><img src="img/wall/37.jpg" alt="" loading="lazy"><img src="img/wall/38.jpg" alt="" loading="lazy"><img src="img/wall/39.jpg" alt="" loading="lazy"><img src="img/wall/40.jpg" alt="" loading="lazy"><img src="img/wall/41.jpg" alt="" loading="lazy"><img src="img/wall/42.jpg" alt="" loading="lazy"><img src="img/wall/43.jpg" alt="" loading="lazy"><img src="img/wall/44.jpg" alt="" loading="lazy"><img src="img/wall/45.jpg" alt="" loading="lazy"><img src="img/wall/46.jpg" alt="" loading="lazy"><img src="img/wall/47.jpg" alt="" loading="lazy"><img src="img/wall/32.jpg" alt="" loading="lazy"><img src="img/wall/33.jpg" alt="" loading="lazy"><img src="img/wall/34.jpg" alt="" loading="lazy"><img src="img/wall/35.jpg" alt="" loading="lazy"><img src="img/wall/36.jpg" alt="" loading="lazy"><img src="img/wall/37.jpg" alt="" loading="lazy"><img src="img/wall/38.jpg" alt="" loading="lazy"><img src="img/wall/39.jpg" alt="" loading="lazy"><img src="img/wall/40.jpg" alt="" loading="lazy"><img src="img/wall/41.jpg" alt="" loading="lazy"><img src="img/wall/42.jpg" alt="" loading="lazy"><img src="img/wall/43.jpg" alt="" loading="lazy"><img src="img/wall/44.jpg" alt="" loading="lazy"><img src="img/wall/45.jpg" alt="" loading="lazy"><img src="img/wall/46.jpg" alt="" loading="lazy"><img src="img/wall/47.jpg" alt="" loading="lazy"></div></div>
+    <div class="over">
+      <div class="kick">48 of your Meta creatives</div>
+      <h2>Different faces, different languages. <span class="m">Mostly one promise: get your ex back.</span></h2>
+      <div class="say" id="say">💔 Still thinking about your ex?</div>
+      <div class="src2" id="say-src">English · up to 42 ads use this creative</div>
+      <div class="langs2" id="langs2"></div>
+    </div>
+  </section>
   <div class="wrap">
     <section class="s">
       <div class="what">
@@ -444,12 +500,26 @@ q{quotes:"“" "”"}
       </div>
     </section>
 
+
+    <section class="s rv">
+      <div class="kick">The path today</div>
+      <h2>Where the word “ex” gets lost. <span class="m">Mary’s ad, the quiz it links to, then the first and last screens in the app.</span></h2>
+      <div class="jr" id="jr">
+        <div class="track"><i></i></div>
+        <div class="steps2">
+          <div class="js"><div class="th"><img src="img/j-ad.jpg" alt="Mary's Meta ad"></div><div class="k">1 · The Meta ad</div><div class="q">“If he said it’s over. If he told you he’s done.”</div><span class="ex y">● about him</span></div>
+          <div class="js"><div class="th qz"><small>QUIZ.MYMENTALAPP.COM</small><b>3-min quiz</b><span>Every ad we found links here before the install.</span></div><div class="k">2 · Your web quiz</div><div class="q">The ads promise “a quick 3-minute quiz” and “your personalized plan.”</div><span class="ex y">● the plan</span></div>
+          <div class="js"><div class="th"><img src="img/j-app.jpg" alt="Mary's first onboarding screen"></div><div class="k">3 · Mary’s first screen</div><div class="q">“Attract a strong man of your choosing.”</div><span class="ex n">● <s>him</s> → someone new</span></div>
+          <div class="js"><div class="th"><img src="img/j-pw.jpg" alt="Mary's paywall today"></div><div class="k">4 · The paywall</div><div class="q">“…and attract a strong man of your choice.”</div><span class="ex n">● <s>ex</s> → not mentioned</span></div>
+        </div>
+      </div>
+    </section>
     <section class="s" id="ads">
       <div class="kick">Your ads</div>
       <h2>Three promises carry your Meta spend. <span class="m">Each one deserves its own paywall.</span></h2>
       <p class="sub">We grouped the ads in the Meta Ad Library by what they promise. Each card plays the real ad. Every one of them sends people to your web quiz first, then into the app and its paywall.</p>
       <div class="ads">
-        <article class="adc mary">
+        <article class="rv adc mary">
           <div class="vid"><video src="img/ad-mary.mp4" poster="img/ad-mary.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
           <div class="body">
             <div class="who"><img src="img/mary-av.png" alt=""><div><div class="nm">Mary from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Nov 9 – 24, 2026 · story ad</div></div></div>
@@ -465,7 +535,7 @@ q{quotes:"“" "”"}
             <div class="foot"><span class="thumbs">6 versions of this story ran in November</span><button class="btn ghost" data-adopen="0">Open Mary’s “ex” paywall →</button></div>
           </div>
         </article>
-        <article class="adc">
+        <article class="rv adc">
           <div class="vid"><video src="img/ad-space.mp4" poster="img/ad-space.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
           <div class="body">
             <div class="who"><img src="img/sageo-av.png" alt=""><div><div class="nm">Marcus from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Feb – Dec 2026 · your biggest group</div></div></div>
@@ -482,7 +552,7 @@ q{quotes:"“" "”"}
             <div class="foot"><span class="thumbs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>up to 42 ads use one creative</span><button class="btn ghost" data-adopen="1">Open Sageo’s “ex” paywall →</button></div>
           </div>
         </article>
-        <article class="adc">
+        <article class="rv adc">
           <div class="vid"><video src="img/ad-men87.mp4" poster="img/ad-men87.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
           <div class="body">
             <div class="who"><img src="img/sageo-av.png" alt=""><div><div class="nm">Marcus from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Jul – Oct 2026 · EN, ES</div></div></div>
@@ -502,13 +572,13 @@ q{quotes:"“" "”"}
       <p class="adsfoot">When someone installs from one of these campaigns, Adapty reads the campaign (from your attribution, or the quiz goal passed in as a user attribute) and opens the paywall built for that promise. Everyone else keeps today’s paywall.</p>
     </section>
 
-    <section class="s" id="ideas">
+    <section class="s rv" id="ideas">
       <div class="kick">The five ideas</div>
       <h2>What to change on the paywall, <span class="m">in the order we’d test it.</span></h2>
       <div class="ideas" id="idea-rows"></div>
     </section>
 
-    <section class="s">
+    <section class="s rv">
       <div class="kick">Also spotted</div>
       <h2>Not one of the five, <span class="m">but worth fixing this week.</span></h2>
       <div class="spot">
@@ -518,7 +588,7 @@ q{quotes:"“" "”"}
       </div>
     </section>
 
-    <section class="s">
+    <section class="s rv">
       <div class="kick">Potential outcome</div>
       <h2>Start with the headline. <span class="m">It’s the smallest change with the biggest range.</span></h2>
       <div class="outc">
@@ -576,7 +646,7 @@ q{quotes:"“" "”"}
 <div class="toast" id="toast"></div>
 
 <script>
-var BUILD='b2';
+var BUILD='b3';
 (function(){if(location.protocol.indexOf('http')!==0)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!sessionStorage.getItem('mm-r-'+m[1])){sessionStorage.setItem('mm-r-'+m[1],1);location.reload()}}).catch(function(){})})();
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 var TH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>';
@@ -763,6 +833,19 @@ function startWalk(){stopWalk();W.on=true;showView('proto');hideHint();setStep(0
  at(22400,function(){console.log('walkthrough ms',Math.round(performance.now()-t0));stopWalk();toast('That’s the whole idea. Tap through any phone yourself.')});}
 $$('[data-walk]').forEach(function(b){b.onclick=startWalk});$('#dcapx').onclick=stopWalk;
 
+
+/* ── overview motion: wall hooks, journey, count-up, reveals ── */
+(function(){var L=[['EN','💔 Still thinking about your ex?','English · up to 42 ads use this creative'],['ES','💔 ¿Sigues pensando en tu ex?','Spanish · Aug – Sep 2026'],['TR','💔 Hâlâ eski sevgilini mi düşünüyorsun?','Turkish · Sep – Nov 2026'],['IT','💔 Pensi ancora al tuo ex?','Italian · Sep – Nov 2026'],['DE','💔 Denkst du noch an deinen Ex?','German · Oct – Nov 2026'],['CS','💔 Pořád myslíš na svého bývalého či bývalou?','Czech · Oct 2026'],['JA','💔 まだ元カノのことを考えていますか？','Japanese · Nov 2026'],['FR','💔 Vous pensez toujours à votre ex ?','French · Sep 2026']],k=0,box=$('#langs2'),say=$('#say'),src=$('#say-src'),tm;
+box.innerHTML=L.map(function(l,i){return '<button class="lc'+(i?'':' on')+'" data-i="'+i+'">'+l[0]+'</button>'}).join('');
+function show(i){k=i;say.style.opacity=src.style.opacity=0;setTimeout(function(){say.textContent=L[i][1];src.textContent=L[i][2];say.style.opacity=src.style.opacity=1},300);$$('.lc',box).forEach(function(b,j){b.classList.toggle('on',j===i)})}
+function auto(){clearInterval(tm);tm=setInterval(function(){show((k+1)%L.length)},2600)}
+$$('.lc',box).forEach(function(b){b.onclick=function(){show(+b.dataset.i);auto()}});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)auto();})();
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;io.unobserve(t);
+  if(t.id==='jr'){t.classList.add('go');$('.track i',t).style.width='100%';return}
+  if(t.classList.contains('cnt')){var to=+t.dataset.to,pre=t.dataset.pre||'',d=1400,t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/d),v=Math.round(to*(1-Math.pow(1-p,3)));t.textContent=pre+v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0);return}
+  t.classList.add('in')})},{threshold:.25});
+ $$('.rv,#jr,.cnt').forEach(function(e){io.observe(e)});})();
 /* ── boot ── */
 buildSteps();build();ideaRows();
 (function(){var q=new URLSearchParams(location.search),v=q.get('view')||q.get('open');if(v==='proto'){showView('proto',true);var st=+(q.get('step')||1)-1;setStep(isNaN(st)?0:st);var id=q.get('idea');if(id)setTimeout(function(){showIdea(+id-1)},300)}else{setStep(0);history.replaceState(null,'',location.pathname)}})();
