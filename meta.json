@@ -1,0 +1,26 @@
+{
+  "scope": "paywall",
+  "personalization": { "source": "meta_ads", "detail": "3 promise groups from ~2,400 ads in the Meta Ad Library (pages: Mary from MyMental AI GURU, Marcus from MyMental AI GURU)" },
+  "flows": [
+    { "channel": "Meta", "headline": "Get your ex back.", "paywall_opens_on": "Mary AI GURU", "note": "ad hook: If he said it's over." },
+    { "channel": "Meta", "headline": "Make her miss you again.", "paywall_opens_on": "Sageo AI GURU", "note": "ad hook: Still thinking about your ex? (8 languages)" },
+    { "channel": "Meta", "headline": "Rebuild desire, without pressure.", "paywall_opens_on": "Sageo AI GURU", "note": "ad hook: 87% of men say intimacy starts changing once they stop guessing" }
+  ],
+  "today": { "text": "Mary's paywall says: Get access to MARY AI GURU and attract a strong man of your choice", "source": "audit_frames" },
+  "prices": { "monthly": "€29.99 for the first month, then €59.99", "quarterly": "€34.99 for 3 months, then €84.99", "half_year": "€54.99 for 6 months, then €127.99", "source": "in-app paywall, EUR storefront" },
+  "asks": ["What is your current relationship status?", "What is your main goal?", "What are the main challenges in your love life?"],
+  "paywall": { "headline": "Get access to MARY AI GURU", "uses_answers": false },
+  "rebuild": "the Meta ad that brought the install names the paywall's headline, benefits and proof; the 6-month plan carries Best value as on mymentalapp.com",
+  "ideas": [
+    { "n": 1, "title": "Open the paywall on the ad's promise", "screen": "Paywall", "outcome": "CR +15–20%" },
+    { "n": 2, "title": "Put your 94% next to the button", "screen": "Paywall", "outcome": "CR +10–15%" },
+    { "n": 3, "title": "Mark the 6-month plan \"Best value\"", "screen": "Paywall", "outcome": "CR +5–12% · ARPU +5–10%" },
+    { "n": 4, "title": "Fix the price line under \"Start my plan\"", "screen": "Paywall", "outcome": "CR +3–8%" },
+    { "n": 5, "title": "Lead with the work that fits the goal", "screen": "Paywall", "outcome": "CR +3–8%" }
+  ],
+  "also": [
+    { "what": "One plan, three names: 1 month in the app, 4 weeks on the site, \"Full access for 1 week\" in the App Store", "fix": "Use one period everywhere, store product names included" },
+    { "what": "1.0★ App Store rating from 3 ratings (US)", "fix": "Ask for a rating after the first plan Mary or Sageo builds" },
+    { "what": "Yearly (€69.90 / €79.99) and Forever (€99.99) products are in the store but not on the paywall", "fix": "Test a yearly card next to the 6-month plan" }
+  ]
+}

@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="color-scheme" content="dark">
+<title>MyMental AI — Growth Audit by Adapty</title>
+<link rel="icon" href="img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── shell tokens: sampled from mymentalapp.com (Tilda: #18191e, #6639f6 / #9875fa, Gentium + Inter) ── */
+:root{color-scheme:only dark;
+  --bg:#18191E; --bg2:#101114; --card:#22232A; --card2:#2E2F3A; --line:rgba(255,255,255,.08);
+  --ink:#F6F6F9; --mute:#8B8D9D; --mute2:#C9CAD4;
+  --acc:#9875FA; --acc2:#6639F6; --accs:rgba(152,117,250,.16);
+  --serif:'Gentium Book Plus',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  /* their app (phones) */
+  --pw-bg:#131519; --pw-card:#1D1E22; --pw-line:rgba(255,255,255,.08); --pw-ink:#FFFFFF; --pw-mute:#A3A4AB;
+  --pw-pink:#F4A3C7; --pw-pinkb:#E8408D; --pw-green:#134B38; --pw-greent:#4ADE80; --pw-tile:#2A2C31;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+em.g{font-style:normal;color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* nav — their frosted pill with the purple glow behind it */
+.nav{position:sticky;top:12px;z-index:50;margin:12px;height:60px;border-radius:999px;display:flex;align-items:center;gap:14px;padding:0 10px 0 22px;
+  background:rgba(34,35,42,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line)}
+.nav .logo{height:26px;width:auto;display:block}
+.nav .hair{width:1px;height:22px;background:var(--line)}
+.nav .by{font-size:13px;color:var(--mute);white-space:nowrap}
+.nav .tabs{margin-left:auto;display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.nav .tab{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute2)}
+.nav .tab.on{background:var(--card2);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(180deg,#9875FA,#6639F6);color:#fff;box-shadow:0 8px 30px rgba(102,57,246,.35)}
+.btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+.btn.ghost{background:var(--card2);color:#fff}
+.nav .btn{padding:10px 18px;font-size:14px}
+@media(max-width:760px){.nav .by,.nav .hair{display:none}.nav{padding-left:16px}.nav .tab{padding:8px 11px;font-size:13px}.nav .btn.demo{display:none}}
+
+.view{display:none}.view.on{display:block}
+
+/* ── overview ── */
+.hero{position:relative;margin:-72px 12px 0;min-height:760px;border-radius:24px;overflow:hidden;background:#0E0F12;isolation:isolate}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 78% 0%,rgba(152,117,250,.55),transparent 70%),radial-gradient(50% 45% at 10% 100%,rgba(232,64,141,.22),transparent 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .in{position:relative;padding:130px 56px 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;z-index:2}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.hero h1{font:400 54px/1.05 var(--serif);letter-spacing:-.01em;margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{color:var(--mute2);font-size:18px;max-width:560px}
+.hero .ctas{display:flex;gap:12px;margin:26px 0 18px;flex-wrap:wrap}
+.hero .byl{font-size:13px;color:var(--mute)}
+/* the custom element: hook ticker (their loader quote) */
+.ticker{position:absolute;left:-28px;right:-10px;bottom:-24px;z-index:5;background:rgba(14,15,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(152,117,250,.35);border-radius:20px;padding:16px 20px 16px}
+.ticker .q{font:700 34px/.6 var(--serif);color:#8562F8;height:16px}
+.ticker .hk{font:400 21px/1.3 var(--serif);color:#fff;min-height:56px;transition:opacity .45s}
+.ticker .meta{font-size:12px;color:var(--mute);margin-top:6px;letter-spacing:.04em;transition:opacity .45s}
+.ticker .vs{margin-top:10px;flex-wrap:wrap;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute2)}
+.ticker .vs b{font-weight:500;color:#fff;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.ticker .vs .arr{color:var(--mute)}
+.fan{position:relative;height:540px}
+.fan img{position:absolute;width:210px;height:440px;object-fit:cover;border-radius:22px;border:6px solid #0B0B0D;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.fan .f1{left:6%;top:30px;transform:rotate(-8deg)}
+.fan .f2{left:31%;top:0;transform:rotate(-1deg);z-index:2}
+.fan .f3{left:56%;top:34px;transform:rotate(7deg)}
+.fan .ic{position:absolute;left:calc(31% - 46px);top:70px;width:84px;height:84px;border-radius:20px;z-index:3;box-shadow:0 12px 30px rgba(0,0,0,.6);border:0}
+@media(max-width:1000px){.hero{min-height:0}.hero .in{grid-template-columns:1fr;padding:110px 22px 32px}.hero h1{font-size:38px}.fan{height:auto}.fan img{display:none}.ticker{position:relative;left:0;right:0;bottom:0}}
+
+.strip{margin:16px 12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.stat .n{font:400 44px/1 var(--serif);display:flex;align-items:center;gap:10px}
+.stat .n .pill{font:500 13px/1 var(--sans);background:rgba(0,0,0,.25);border-radius:10px;padding:7px 10px;display:inline-flex;gap:6px;align-items:center;color:var(--mute2)}
+.stat .l{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.45}
+.stat.gap{background:linear-gradient(160deg,rgba(152,117,250,.28),rgba(34,35,42,1) 60%);border-color:rgba(152,117,250,.35)}
+.stat.gap .n{color:var(--acc)}
+@media(max-width:900px){.strip{grid-template-columns:1fr 1fr}}
+
+section.s{padding:110px 0 0}
+.kick{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+h2{font:400 46px/1.08 var(--serif);letter-spacing:-.005em;max-width:880px}
+h2 .m{color:var(--mute)}
+.sub{color:var(--mute2);font-size:18px;max-width:720px;margin-top:16px}
+
+.what{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;margin-top:8px}
+.what p{color:var(--mute2);margin-top:18px}
+.today{margin-top:28px;border-top:1px solid var(--line)}
+.today li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--mute2)}
+.today li b{color:#fff;font-weight:500}
+.today .k{font:400 20px/1 var(--serif);color:var(--acc)}
+.today .ok{font-size:13px;color:var(--pw-greent);margin-left:6px}
+.today .no{font-size:13px;color:#F4A3C7;margin-left:6px}
+.notes{display:flex;flex-direction:column;gap:12px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.note .t{display:flex;gap:12px;align-items:baseline;font-weight:600}
+.note .t span{font:400 18px var(--serif);color:var(--acc)}
+.note p{font-size:15px;color:var(--mute2);margin-top:6px}
+@media(max-width:900px){.what{grid-template-columns:1fr}}
+
+/* ads, drawn as their "Choose your Guru" cards */
+.ads{display:flex;flex-direction:column;gap:18px;margin-top:40px}
+.adc{display:grid;grid-template-columns:250px 1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid rgba(152,117,250,.45);background:linear-gradient(90deg,rgba(102,57,246,.22),var(--card) 38%)}
+.adc.mary{border-color:rgba(244,163,199,.45);background:linear-gradient(90deg,rgba(244,163,199,.18),var(--card) 38%)}
+.adc .vid{position:relative;background:#000}
+.adc video{width:100%;height:100%;object-fit:cover;display:block;min-height:420px}
+.adc .vid .tag{position:absolute;left:12px;top:12px;font:600 11px/1 var(--sans);letter-spacing:.08em;background:rgba(0,0,0,.6);padding:7px 9px;border-radius:8px}
+.adc .body{padding:28px 32px}
+.adc .who{display:flex;align-items:center;gap:12px}
+.adc .who img{width:42px;height:42px;border-radius:50%}
+.adc .who .nm{font:700 15px var(--sans)}
+.adc .who .mt{font-size:12px;color:var(--mute);letter-spacing:.02em}
+.adc .hook{font:400 32px/1.15 var(--serif);margin:16px 0 6px}
+.adc .cap{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.adc.mary .cap{color:var(--pw-pink)}
+.adc .rows{margin-top:16px;display:grid;grid-template-columns:150px 1fr;row-gap:10px;column-gap:16px;font-size:15px}
+.adc .rows dt{color:var(--mute);font-size:13px;padding-top:2px}
+.adc .rows dd{color:var(--mute2)}
+.adc .rows dd b{color:#fff;font-weight:500}
+.adc .frames{display:flex;gap:6px;margin-top:18px}
+.adc .frames img{width:58px;height:104px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.adc .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;flex-wrap:wrap}
+.thumbs{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--mute2)}
+.thumbs svg{color:#4ADE80}
+.langs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.langs span{font:600 11px/1 var(--sans);padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--mute2)}
+.adsfoot{margin-top:18px;color:var(--mute);font-size:15px;max-width:860px}
+@media(max-width:860px){.adc{grid-template-columns:1fr}.adc video{min-height:0;height:340px}.adc .rows{grid-template-columns:1fr}.adc .hook{font-size:26px}}
+
+.ideas{margin-top:36px;border-top:1px solid var(--line)}
+.idea{display:grid;grid-template-columns:80px 1fr auto;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;transition:background .2s}
+.idea:hover{background:rgba(255,255,255,.02)}
+.idea .no{font:400 34px/1 var(--serif);color:var(--acc)}
+.idea h3{font:400 28px/1.15 var(--serif)}
+.idea p{color:var(--mute2);font-size:16px;margin-top:8px;max-width:760px}
+.idea .oc{display:inline-block;margin-top:12px;font:600 13px/1 var(--sans);background:var(--accs);color:var(--acc);padding:8px 11px;border-radius:999px}
+.idea .go{align-self:center;font-size:14px;color:var(--acc);white-space:nowrap}
+q{quotes:"“" "”"}
+@media(max-width:760px){.idea{grid-template-columns:48px 1fr}.idea .go{grid-column:2}}
+
+.spot{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.sp .lab{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#F4A3C7}
+.sp h4{font:400 22px/1.2 var(--serif);margin:12px 0 10px}
+.sp p{font-size:15px;color:var(--mute2)}
+.sp p+p{margin-top:8px}
+.sp .fix{color:#fff}
+@media(max-width:900px){.spot{grid-template-columns:1fr}}
+
+.outc{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:32px}
+.ocard{position:relative;border-radius:24px;overflow:hidden;min-height:440px;padding:36px;display:flex;flex-direction:column;justify-content:flex-end;background:#0E0F12}
+.ocard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:0}.ocard:after{z-index:0}
+.ocard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,18,.1),rgba(14,15,18,.92) 70%)}
+.ocard>*{position:relative;z-index:1}
+.ocard .t{font:400 30px/1.15 var(--serif);max-width:480px}
+.ocard .nums{display:flex;gap:40px;margin:22px 0 10px}
+.ocard .nums b{display:block;font:400 54px/1 var(--serif);color:var(--acc)}
+.ocard .nums span{font-size:14px;color:var(--mute2)}
+.ocard .c{font-size:13px;color:var(--mute)}
+.docs{display:flex;flex-direction:column;gap:14px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;flex:1}
+.doc .k{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.doc p{margin-top:10px;color:var(--mute2);font-size:15px}
+@media(max-width:900px){.outc{grid-template-columns:1fr}}
+
+.endcta{margin:110px 12px 0;border-radius:24px;padding:72px 40px;text-align:center;background:radial-gradient(70% 90% at 50% 0%,rgba(152,117,250,.35),var(--card) 70%);border:1px solid var(--line)}
+.endcta h2{margin:0 auto}
+.endcta .row{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.fn{padding:48px 0 80px;color:var(--mute);font-size:13px;line-height:1.7}
+.fn p+p{margin-top:10px}
+
+/* ── prototype ── */
+.proto-head{padding:40px 0 0;text-align:center}
+.proto-head h1{font:400 52px/1.05 var(--serif)}
+.proto-head h1 .m{color:var(--mute)}
+.proto-head .sub{margin:14px auto 0}
+.toolbar{display:flex;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{padding:8px 16px;border-radius:999px;font-size:14px;color:var(--mute2)}
+.seg button.on{background:var(--card2);color:#fff}
+.tbtn{padding:10px 18px;border-radius:999px;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.tbtn.walk{background:#fff;color:#111;font-weight:600}
+
+.stepbar{position:sticky;top:84px;z-index:30;margin:22px auto 0;max-width:900px;display:flex;align-items:center;gap:8px;padding:8px;border-radius:999px;background:rgba(34,35,42,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.stepbar .arr{width:40px;height:40px;border-radius:50%;background:var(--card2);font-size:20px;flex:none}
+.stepbar .arr:disabled{opacity:.3;cursor:default}
+.steps{display:flex;align-items:center;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.steps::-webkit-scrollbar{display:none}
+.stp{white-space:nowrap;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute2);border:1px solid transparent;display:inline-flex;gap:6px;align-items:center}
+.stp.is-today{border:1px dashed rgba(255,255,255,.3)}
+.stp.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+.stp.past .ck{display:inline}
+.stp .ck{display:none;color:var(--acc)}
+.capline{text-align:center;color:var(--mute2);font-size:15px;margin:14px auto 0;max-width:820px;min-height:46px}
+.capline b{color:#fff;font-weight:600}
+
+.trio{display:flex;justify-content:center;gap:34px;margin-top:22px;padding-bottom:10px}
+.col{display:flex;flex-direction:column;align-items:center;width:calc(390px * var(--s));flex:none}
+.trio{--s:.76}
+.src{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:8px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-bottom:14px;max-width:100%}
+.src .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.src span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phwrap{position:relative;width:calc(412px * var(--s));height:calc(866px * var(--s))}
+.phone{position:absolute;left:0;top:0;width:412px;height:866px;transform:scale(var(--s));transform-origin:0 0;border-radius:56px;background:#0A0A0B;padding:11px;box-shadow:0 0 0 6px var(--ring,transparent),0 30px 60px rgba(0,0,0,.45);transition:box-shadow .3s}
+.phone.istoday{--ring:transparent;outline:3px dashed rgba(255,255,255,.28);outline-offset:6px}
+.badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:5;font:700 11px/1 var(--sans);letter-spacing:.12em;padding:7px 10px;border-radius:999px;white-space:nowrap}
+.badge.td{background:#3A3B45;color:#fff}
+.badge.pr{background:var(--acc2);color:#fff}
+.lab2{margin-top:16px;text-align:center}
+.lab2 .u{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.lab2 p{font-size:14px;color:var(--mute2);margin-top:8px;line-height:1.45}
+.pick{margin-top:12px;display:flex;flex-direction:column;gap:4px;width:100%}
+.pick label{font-size:12px;color:var(--mute);text-align:left}
+.pick select{appearance:none;width:100%;padding:10px 34px 10px 12px;border-radius:12px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23aaa' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);color:#fff;font:500 14px var(--sans)}
+.hint{position:absolute;left:50%;top:44%;transform:translateX(-50%);z-index:20;background:#fff;color:#111;font:600 14px/1.2 var(--sans);padding:12px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.4);white-space:nowrap;pointer-events:none;animation:hb 1.6s ease-in-out infinite}
+.hint:before{content:"";position:absolute;left:-26px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(152,117,250,.35)}
+@keyframes hb{50%{transform:translateX(-50%) translateY(-4px)}}
+@media(max-width:1260px){.trio{--s:.66}}
+@media(max-width:1080px){.trio{--s:.58}}
+@media(max-width:900px){.trio{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 12px;gap:18px;--s:min(.8,calc((100vw - 48px) / 412px))}.col{scroll-snap-align:center}.stepbar{top:80px;margin:18px 12px 0}.capline{padding:0 16px}.trio::-webkit-scrollbar{display:none}}
+.dots{display:none;justify-content:center;gap:8px;margin-top:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#555}
+.dots i.on{background:var(--acc)}
+.dotname{display:none;text-align:center;font-size:13px;color:var(--mute2);margin-top:6px}
+@media(max-width:900px){.dots,.dotname{display:flex;justify-content:center}}
+
+.icards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:60px}
+.ic{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:left;transition:border-color .2s,transform .2s}
+.ic:hover{border-color:rgba(152,117,250,.5);transform:translateY(-2px)}
+.ic .k{display:flex;justify-content:space-between;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.ic .k span{color:var(--mute);letter-spacing:.04em;text-transform:none;font-weight:500}
+.ic h4{font:400 24px/1.2 var(--serif);margin:12px 0 8px}
+.ic p{font-size:15px;color:var(--mute2)}
+.ic .oc{display:inline-block;margin-top:12px;font:600 13px/1 var(--sans);background:var(--accs);color:var(--acc);padding:8px 11px;border-radius:999px}
+.ic .kept{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:800px){.icards{grid-template-columns:1fr}}
+.qrc{margin:14px 0 60px;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:center;gap:28px;padding:30px 34px;background:radial-gradient(60% 120% at 100% 0%,rgba(152,117,250,.45),#0E0F12 70%);border:1px solid var(--line)}
+.qrc img.qr{width:135px;height:135px;image-rendering:pixelated;border-radius:8px;background:#fff;padding:0;flex:none}
+.qrc h3{font:400 30px/1.1 var(--serif)}
+.qrc p{color:var(--mute2);margin:8px 0 16px;font-size:15px}
+@media(max-width:1080px){.qrc img.qr{display:none}}
+
+/* walkthrough */
+.dcap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;background:#0B0B0D;color:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px 14px;min-width:min(560px,92vw);display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dcap.on{display:block}
+.dcap .tx{font-size:15px}
+.dcap .bar{height:3px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:10px;overflow:hidden}
+.dcap .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.dcap .x{position:absolute;right:10px;top:8px;color:var(--mute);font-size:18px}
+.finger{position:fixed;z-index:95;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.85);box-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:none;display:none;transition:left .55s cubic-bezier(.3,.7,.2,1),top .55s cubic-bezier(.3,.7,.2,1),transform .15s;transform:translate(-50%,-50%)}
+.finger.on{display:block}.finger.press{transform:translate(-50%,-50%) scale(.72)}
+.toast{position:fixed;left:50%;top:92px;transform:translateX(-50%) translateY(-20px);opacity:0;z-index:99;background:#fff;color:#111;font:500 14px/1.35 var(--sans);padding:12px 18px;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.4);transition:all .3s;max-width:92vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═════ phone screens (their app) — prefix p- only ═════ */
+.scr-host{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--pw-bg);color:var(--pw-ink);font-family:-apple-system,'SF Pro Text','Inter',system-ui,sans-serif;color-scheme:only dark}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column}
+.scr-top{flex:none}
+.scr-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none}
+.p-sb{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font:600 16px -apple-system,'SF Pro Text','Inter',sans-serif;position:relative;z-index:3}
+.p-sb .ic3{display:flex;gap:6px;align-items:center}
+.p-island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px;z-index:4}
+/* ad screen */
+.p-ad{background:#000}
+.p-ad video,.p-ad .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p-ad .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 52%,rgba(0,0,0,.85))}
+.p-ad .top{position:absolute;top:58px;left:16px;right:16px;display:flex;align-items:center;gap:10px;z-index:2}
+.p-ad .top img{width:36px;height:36px;border-radius:50%;border:2px solid #fff}
+.p-ad .top b{font-size:14px;display:block}
+.p-ad .top span{font-size:12px;opacity:.8}
+.p-ad .reels{position:absolute;top:58px;right:16px;font:700 18px -apple-system,sans-serif;z-index:2}
+.p-ad .btm{position:absolute;left:16px;right:72px;bottom:96px;z-index:2;font-size:14px;line-height:1.4}
+.p-ad .btm p{opacity:.95}
+.p-ad .rail{position:absolute;right:14px;bottom:150px;display:flex;flex-direction:column;gap:22px;z-index:2;font-size:11px;text-align:center}
+.p-ad .rail i{display:block;font-style:normal;font-size:24px}
+.p-ad .cta{position:absolute;left:12px;right:12px;bottom:30px;z-index:2;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:10px 10px 10px 14px}
+.p-ad .cta small{display:block;font-size:10px;letter-spacing:.06em;opacity:.75}
+.p-ad .cta b{font-size:13px}
+.p-ad .cta button{background:#fff;color:#000;font:700 13px -apple-system,sans-serif;padding:9px 14px;border-radius:8px}
+/* paywall — their dark paywall */
+.p-pw{background:var(--pw-bg)}
+.p-pw .p-glow{position:absolute;left:0;right:0;top:0;height:360px;background:radial-gradient(60% 70% at 70% 0%,rgba(244,163,199,.75),rgba(120,60,110,.35) 45%,transparent 75%);pointer-events:none}
+.p-pw.sg .p-glow{background:radial-gradient(60% 70% at 70% 0%,rgba(152,117,250,.8),rgba(80,50,170,.35) 45%,transparent 75%)}
+.p-inner{padding:6px 34px 26px;position:relative}
+.p-gcard{margin:8px 0 0;background:rgba(29,30,34,.92);border:1px solid var(--pw-line);border-radius:26px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.p-gcard .av{position:relative;width:58px;height:58px;flex:none}
+.p-gcard .av img{width:58px;height:58px;border-radius:50%}
+.p-gcard .av i{position:absolute;right:-1px;bottom:3px;width:14px;height:14px;border-radius:50%;background:#22C55E;border:2px solid #1D1E22}
+.p-gcard .nm{font:500 19px/1.2 var(--pw-sans,-apple-system),sans-serif}
+.p-gcard .ds{font-size:14px;color:var(--pw-mute);line-height:1.3;margin-top:2px}
+.p-gcard .pr{margin-left:auto;text-align:right;font-size:14px;font-weight:600;white-space:nowrap}
+.p-gcard .pr small{display:block;font-size:9px;color:var(--pw-mute);font-weight:400;max-width:120px;white-space:normal;line-height:1.25;margin-top:4px}
+.p-chipsrc{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;background:rgba(244,163,199,.16);color:var(--pw-pink)}
+.p-pw.sg .p-chipsrc{background:rgba(152,117,250,.18);color:#C4B0FF}
+.p-h{font:400 27px/1.18 'Gentium Book Plus',Georgia,serif;margin-top:14px}
+.p-h2{font-size:17px;color:var(--pw-mute);margin-top:6px;line-height:1.35}
+.p-proof{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(0,0,0,.35);border:1px solid var(--pw-line);border-radius:12px;padding:8px 12px;font-size:14px;color:#ddd}
+.p-proof svg{color:#4ADE80}
+.p-sec{font-size:17px;margin:24px 0 4px;color:#fff}
+.p-ben{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--pw-line)}
+.p-ben:last-child{border-bottom:0}
+.p-ben img{width:28px;height:28px;border-radius:8px}
+.p-ben b{display:block;font-size:17px;font-weight:600}
+.p-ben span{font-size:15px;color:var(--pw-mute);line-height:1.38;display:block;margin-top:3px}
+.p-also{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px}
+.p-also div{padding:0 8px;border-left:1px solid var(--pw-line)}
+.p-also div:first-child{border-left:0;padding-left:0}
+.p-also img{width:28px;height:28px;border-radius:8px}
+.p-also b{display:block;font-size:16px;margin-top:10px}
+.p-also span{font-size:12px;color:var(--pw-mute)}
+.p-plans{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.p-plan{position:relative;display:flex;align-items:center;gap:14px;background:var(--pw-card);border:1.5px solid var(--pw-line);border-radius:20px;padding:15px 16px;text-align:left;width:100%;transition:border-color .2s}
+.p-plan.on{border-color:var(--pw-pink)}
+.p-pw.sg .p-plan.on{border-color:#9875FA}
+.p-plan .rd{width:28px;height:28px;border-radius:50%;border:2px solid #666;flex:none;display:flex;align-items:center;justify-content:center}
+.p-plan.on .rd{background:#FBE3F0;border-color:#FBE3F0;color:#111}
+.p-pw.sg .p-plan.on .rd{background:#E4DAFF;border-color:#E4DAFF}
+.p-plan .rd svg{display:none}.p-plan.on .rd svg{display:block}
+.p-plan b{display:block;font-size:17px;font-weight:500}
+.p-plan small{font-size:13px;color:var(--pw-mute)}
+.p-plan .off{margin-left:auto;font-size:14px;font-weight:600;color:var(--pw-greent);background:var(--pw-green);border-radius:10px;padding:5px 9px}
+.p-plan .bv{position:absolute;right:14px;top:-10px;font:700 10px/1 -apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--pw-pink);color:#2A1020;padding:5px 8px;border-radius:999px}
+.p-pw.sg .p-plan .bv{background:#9875FA;color:#fff}
+.p-rev{margin-top:20px;background:var(--pw-card);border:1px solid var(--pw-line);border-radius:18px;padding:16px}
+.p-rev .st{color:#FBBF24;font-size:13px;letter-spacing:2px}
+.p-rev p{font-size:15px;line-height:1.4;margin-top:6px}
+.p-rev small{display:block;font-size:12px;color:var(--pw-mute);margin-top:8px}
+.p-foot{padding:12px 34px 26px;background:linear-gradient(180deg,rgba(19,21,25,0),var(--pw-bg) 22%)}
+.p-cta{display:block;width:100%;text-align:center;font:600 19px -apple-system,sans-serif;color:#2A1020;padding:18px;border-radius:999px;background:linear-gradient(90deg,#FBBCDF,#FEDAF2)}
+.p-pw.sg .p-cta{background:linear-gradient(90deg,#B9A2FF,#E4DAFF);color:#1B1040}
+.p-legal{font-size:12px;color:var(--pw-mute);text-align:center;margin-top:10px;line-height:1.4}
+.p-legal .bug{color:#F87171;background:rgba(248,113,113,.12);border-radius:4px;padding:0 3px}
+.p-links{font-size:12px;color:#ddd;text-align:center;margin-top:8px}
+.p-links span{color:var(--pw-mute)}
+.p-note{margin:22px 0 4px;border:1.5px dashed rgba(255,255,255,.28);border-radius:14px;padding:12px 14px;font-size:12.5px;color:#bbb;line-height:1.45}
+/* chat (in the app) */
+.p-chat{background:#17181C}
+.p-chat .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 12px;border-bottom:1px solid var(--pw-line)}
+.p-chat .hd img{width:34px;height:34px;border-radius:50%}
+.p-chat .hd b{font-size:16px}
+.p-chat .hd .plan{margin-left:auto;font-size:14px;color:#9875FA;font-weight:600}
+.p-chat .day{margin:14px auto;font-size:12px;color:var(--pw-mute);background:rgba(255,255,255,.06);border-radius:999px;padding:4px 10px;width:max-content}
+.p-msg{margin:0 18px;font-size:14.5px;line-height:1.45;color:#e8e8ea}
+.p-msg ul{margin:8px 0 0 18px}
+.p-msg li{margin:4px 0}
+.p-msg .by{font-size:12px;color:var(--pw-mute);margin-top:8px;display:flex;align-items:center;gap:6px}
+.p-msg .by img{width:18px;height:18px;border-radius:50%}
+.p-goal{margin:16px 18px 0;background:rgba(152,117,250,.14);border:1px solid rgba(152,117,250,.4);border-radius:14px;padding:10px 12px;font-size:13px;color:#d9ccff}
+.p-tabbar{display:flex;justify-content:space-around;padding:10px 10px 28px;border-top:1px solid var(--pw-line);font-size:11px;color:var(--pw-mute)}
+.p-tabbar div{text-align:center}.p-tabbar .on{color:#fff}
+.p-tabbar i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.p-inbar{margin:0 14px 10px;display:flex;align-items:center;gap:10px;background:#222329;border-radius:999px;padding:8px 8px 8px 16px;font-size:14px;color:var(--pw-mute)}
+.p-inbar .mic{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#6639F6;display:flex;align-items:center;justify-content:center;color:#fff}
+/* light mode — their onboarding's light surfaces, approximated for the paywall */
+.phone.lt .scr-host{--pw-bg:#F8F8F8;--pw-card:#FFFFFF;--pw-line:rgba(0,0,0,.08);--pw-ink:#111;--pw-mute:#6B6B73;--pw-green:#DCFCE7;--pw-greent:#15803D;color:#111}
+.phone.lt .p-gcard{background:#fff}.phone.lt .p-pw .p-sb{color:#111!important}
+.phone.lt .p-gcard .av i{border-color:#fff}
+.phone.lt .p-proof{background:#fff;color:#333}
+.phone.lt .p-sec,.phone.lt .p-links{color:#111}
+.phone.lt .p-foot{background:linear-gradient(180deg,rgba(248,248,248,0),#F8F8F8 22%)}
+.phone.lt .p-cta{background:linear-gradient(90deg,#E01E79,#E8408D);color:#fff}
+.phone.lt .p-pw.sg .p-cta{background:linear-gradient(90deg,#6639F6,#9875FA);color:#fff}
+.phone.lt .p-plan.on .rd{background:#E8408D;border-color:#E8408D;color:#fff}
+.phone.lt .p-pw.sg .p-plan.on .rd{background:#6639F6;border-color:#6639F6}
+.phone.lt .p-plan.on{border-color:#E8408D}.phone.lt .p-pw.sg .p-plan.on{border-color:#6639F6}
+.phone.lt .p-chipsrc{background:#FCE7F3;color:#BE185D}.phone.lt .p-pw.sg .p-chipsrc{background:#EDE9FE;color:#5B21B6}
+.phone.lt .p-note{color:#555;border-color:rgba(0,0,0,.25)}
+.phone.lt .p-chat{background:#F8F8F8}.phone.lt .p-msg{color:#222}.phone.lt .p-inbar{background:#fff}.phone.lt .p-tabbar .on{color:#111}
+.phone.lt .p-ben img,.phone.lt .p-also img{filter:invert(.9) hue-rotate(180deg)}
+.pulse{animation:pls 1.1s ease-out 2;border-radius:16px}
+@keyframes pls{0%{box-shadow:0 0 0 0 rgba(152,117,250,.95)}100%{box-shadow:0 0 0 16px rgba(152,117,250,0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <img class="logo" src="img/logo.svg" alt="MyMental AI">
+  <span class="hair"></span><span class="by">Growth audit · by Adapty</span>
+  <div class="tabs"><button class="tab on" data-v="over">Overview</button><button class="tab" data-v="proto">Prototype</button></div>
+  <a class="btn pri demo" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a>
+</nav>
+
+<!-- ═══════════ OVERVIEW ═══════════ -->
+<main class="view on" id="v-over">
+  <header class="hero">
+    <div class="glow"></div><canvas id="stars"></canvas>
+    <div class="in">
+      <div>
+        <div class="eyebrow">Growth audit · December 2026 · Prepared by Adapty</div>
+        <h1>Your ads say “ex” in eight languages. <em>Mary’s paywall never does.</em></h1>
+        <p class="lead">Mary’s ad opens on <i>“If he said it’s over.”</i> Her paywall closes on <i>“Get access to MARY AI GURU and attract a strong man of your choice.”</i> Sageo’s ads ask <i>“Still thinking about your ex?”</i> in eight languages. Here are three paywalls that finish the sentence each ad started, in your design, at your prices.</p>
+        <div class="ctas"><button class="btn pri" data-open="proto">Open the three paywalls</button><button class="btn glass" data-walk>▶ Watch the 30-second walkthrough</button></div>
+        <div class="byl">Built from your iOS onboarding and paywall, ~2,400 ads in the Meta Ad Library, mymentalapp.com and the App Store listing.</div>
+      </div>
+      <div class="fan">
+        <img class="f1" src="img/ad-mary.jpg" alt="Mary's Meta ad">
+        <img class="f2" src="img/today.jpg" alt="Today's paywall">
+        <img class="f3" src="img/ad-men87.jpg" alt="Sageo's Meta ad">
+        <img class="ic" src="img/icon.jpg" alt="">
+        <div class="ticker" aria-live="polite">
+      <div class="q">“</div>
+      <div class="hk" id="tk-hook">If he said it’s over.</div>
+      <div class="meta" id="tk-meta">Meta ad · Mary from MyMental AI GURU · Nov 2026</div>
+      <div class="vs"><span class="arr">Paywall today →</span><b>“and attract a strong man of your choice”</b></div>
+    </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="strip">
+    <div class="stat"><div class="n">~2,400</div><div class="l">ads in the Meta Ad Library that send people to quiz.mymentalapp.com</div></div>
+    <div class="stat"><div class="n">8</div><div class="l">languages the <i>“Still thinking about your ex?”</i> ad runs in, from English to Japanese</div></div>
+    <div class="stat"><div class="n">34,244 <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>94% · 92%</span></div><div class="l">people started with Sageo or Mary, as your Guru picker shows. The paywall never mentions it.</div></div>
+    <div class="stat gap"><div class="n">0</div><div class="l">times the word “ex” appears on Mary’s paywall today</div></div>
+  </div>
+
+  <div class="wrap">
+    <section class="s">
+      <div class="what">
+        <div>
+          <div class="kick">What this is</div>
+          <h2>One paywall per promise. <span class="m">Same Gurus, same prices, same screen.</span></h2>
+          <p>Adapty powers 30,000+ apps. Nearly 500 apps build in Flow Builder, and millions of dollars pass through it every month. We read your ads, went through your onboarding as a woman who picked Mary, and rebuilt the paywall three ways: one for each promise your ads make.</p>
+          <ol class="today">
+            <li><span class="k">1</span><span><b>Choose your Guru.</b> Sageo for men, Mary for women, with 94% and 92% approval right on the cards. <span class="ok">Good, kept.</span></span></li>
+            <li><span class="k">2</span><span><b>Mary’s quiz.</b> Age, status, <i>“What is your main goal?”</i>, challenges, love language. <span class="ok">Kept as it is.</span></span></li>
+            <li><span class="k">3</span><span><b>The paywall.</b> <i>“Attract a strong man of your choice”</i> on Mary’s path. Nothing on it about an ex. <span class="no">This is what changes.</span></span></li>
+            <li><span class="k">4</span><span><b>The chat.</b> “Just speak from the heart.” <span class="ok">Kept, and now it knows the goal.</span></span></li>
+          </ol>
+        </div>
+        <div class="notes">
+          <div class="note"><div class="t"><span>01</span>Your design, not ours</div><p>Your #131519 paywall with the pink glow, the Mary card with the green online dot, your eye / magnet / pin / target icons, your pink-ringed plan cards with the green −50% tags, your Gentium headlines.</p></div>
+          <div class="note"><div class="t"><span>02</span>Your prices, as published</div><p>€29.99 for the first month then €59.99, €34.99 then €84.99, €54.99 then €127.99. The same as your paywall and mymentalapp.com. No invented trial, discount or timer.</p></div>
+          <div class="note"><div class="t"><span>03</span>Buildable in Flow Builder today</div><p>Every proposed screen uses elements Flow Builder already ships: plan list, icon list, social proof, review, docked footer. No custom code. You may have tested some of this already; tell us and we’ll drop it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="ads">
+      <div class="kick">Your ads</div>
+      <h2>Three promises carry your Meta spend. <span class="m">Each one deserves its own paywall.</span></h2>
+      <p class="sub">We grouped the ads in the Meta Ad Library by what they promise. Each card plays the real ad. Every one of them sends people to your web quiz first, then into the app and its paywall.</p>
+      <div class="ads">
+        <article class="adc mary">
+          <div class="vid"><video src="img/ad-mary.mp4" poster="img/ad-mary.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
+          <div class="body">
+            <div class="who"><img src="img/mary-av.png" alt=""><div><div class="nm">Mary from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Nov 9 – 24, 2026 · story ad</div></div></div>
+            <div class="hook">“If he said it’s over. If he told you he’s done.”</div>
+            <div class="cap">Relationship · for women · win him back</div>
+            <dl class="rows">
+              <dt>In the ad</dt><dd>A woman, two breakups in: <i>“Winning a man back has nothing to do with ‘giving him space’.”</i> At 3:04 AM she takes the quiz.</dd>
+              <dt>The promise</dt><dd><b>Get him back, with a plan for what actually happened.</b></dd>
+              <dt>Today it lands on</dt><dd>Your web quiz at quiz.mymentalapp.com, then Mary’s paywall: <i>“attract a strong man of your choice.”</i></dd>
+              <dt>In the rebuild</dt><dd>Mary’s paywall opens on <b>“Get your ex back”</b>, the goal your site already offers under Mary.</dd>
+            </dl>
+            <div class="frames"><img src="img/st-mary-2.jpg" alt=""><img src="img/st-mary-5.jpg" alt=""><img src="img/st-mary-9.jpg" alt=""></div>
+            <div class="foot"><span class="thumbs">6 versions of this story ran in November</span><button class="btn ghost" data-adopen="0">Open Mary’s “ex” paywall →</button></div>
+          </div>
+        </article>
+        <article class="adc">
+          <div class="vid"><video src="img/ad-space.mp4" poster="img/ad-space.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
+          <div class="body">
+            <div class="who"><img src="img/sageo-av.png" alt=""><div><div class="nm">Marcus from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Feb – Dec 2026 · your biggest group</div></div></div>
+            <div class="hook">“💔 Still thinking about your ex? It’s not too late to fix things.”</div>
+            <div class="cap">Relationship · for men · win her back</div>
+            <div class="langs"><span>EN</span><span>ES</span><span>TR</span><span>IT</span><span>DE</span><span>FR</span><span>CS</span><span>JA</span></div>
+            <dl class="rows">
+              <dt>In the ad</dt><dd>The video opens on <i>“Make her miss you again — even if she said she’s done.”</i> Then: stop the midnight texts, stop the advice everyone gives you.</dd>
+              <dt>The promise</dt><dd><b>A personalized plan to bring love back, real changes in one week.</b></dd>
+              <dt>Today it lands on</dt><dd>Your web quiz at quiz.mymentalapp.com (/my-mental-quiz_2 and its -es and -tr versions), then the app.</dd>
+              <dt>In the rebuild</dt><dd>Sageo’s paywall opens on <b>“Make her miss you again.”</b>, the ad’s own words, and leads with Evan’s story from your site.</dd>
+            </dl>
+            <div class="frames"><img src="img/st-space-2.jpg" alt=""><img src="img/st-space-5.jpg" alt=""><img src="img/st-space-9.jpg" alt=""></div>
+            <div class="foot"><span class="thumbs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>up to 42 ads use one creative</span><button class="btn ghost" data-adopen="1">Open Sageo’s “ex” paywall →</button></div>
+          </div>
+        </article>
+        <article class="adc">
+          <div class="vid"><video src="img/ad-men87.mp4" poster="img/ad-men87.jpg" autoplay muted loop playsinline></video><span class="tag">META · VIDEO</span></div>
+          <div class="body">
+            <div class="who"><img src="img/sageo-av.png" alt=""><div><div class="nm">Marcus from MyMental AI GURU</div><div class="mt">Facebook &amp; Instagram · Jul – Oct 2026 · EN, ES</div></div></div>
+            <div class="hook">“87% of men say intimacy starts changing once they stop guessing.”</div>
+            <div class="cap">Relationship · for men · in a relationship</div>
+            <dl class="rows">
+              <dt>In the ad</dt><dd><i>“Just because she avoids intimacy doesn’t mean she’s having an affair.”</i> Three steps: quiz, plan, <i>“rebuild desire without pressure.”</i></dd>
+              <dt>The promise</dt><dd><b>Rekindle the relationship he’s already in.</b></dd>
+              <dt>Today it lands on</dt><dd>quiz.mymentalapp.com/sageo — <i>“Get a personalized plan to rekindle your relationship”</i> — then the app.</dd>
+              <dt>In the rebuild</dt><dd>Sageo’s paywall opens on <b>“Rebuild desire, without pressure.”</b>, your site’s “Reconnect emotionally and physically” goal.</dd>
+            </dl>
+            <div class="frames"><img src="img/st-men87-2.jpg" alt=""><img src="img/st-men87-5.jpg" alt=""><img src="img/st-men87-9.jpg" alt=""></div>
+            <div class="foot"><span class="thumbs"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>up to 15 ads use one creative</span><button class="btn ghost" data-adopen="2">Open Sageo’s “desire” paywall →</button></div>
+          </div>
+        </article>
+      </div>
+      <p class="adsfoot">When someone installs from one of these campaigns, Adapty reads the campaign (from your attribution, or the quiz goal passed in as a user attribute) and opens the paywall built for that promise. Everyone else keeps today’s paywall.</p>
+    </section>
+
+    <section class="s" id="ideas">
+      <div class="kick">The five ideas</div>
+      <h2>What to change on the paywall, <span class="m">in the order we’d test it.</span></h2>
+      <div class="ideas" id="idea-rows"></div>
+    </section>
+
+    <section class="s">
+      <div class="kick">Also spotted</div>
+      <h2>Not one of the five, <span class="m">but worth fixing this week.</span></h2>
+      <div class="spot">
+        <div class="sp"><div class="lab">Plan names</div><h4>One plan, three names</h4><p>The paywall says <i>“€29.99 for 1 month”</i>. mymentalapp.com sells the same price as a <i>“4-week plan… every 4 weeks”</i>. In the App Store, the €59.99 product is called <i>“Full access for 1 week.”</i></p><p class="fix">Pick one period and use it everywhere, store product names included. A 4-week plan called “1 month” is the kind of thing App Review asks about.</p></div>
+        <div class="sp"><div class="lab">App Store</div><h4>A 1.0★ rating on 3 ratings</h4><p>The US listing shows 1.0 from 3 ratings; Germany shows 1.0 from 2. Every person who searches you instead of clicking an ad sees it first.</p><p class="fix">Ask for a rating after a good moment, like the first plan Mary or Sageo builds. A handful of happy users replaces the 1.0 within weeks.</p></div>
+        <div class="sp"><div class="lab">Unused products</div><h4>A yearly plan nobody sees</h4><p>Your App Store lists <i>“Full access for 1 year”</i> at €69.90 and €79.99, plus <i>“Forever”</i> at €99.99. The paywall shows none of them.</p><p class="fix">Worth one test: a yearly card next to the 6-month plan. People working on a marriage think in years, not months.</p></div>
+      </div>
+    </section>
+
+    <section class="s">
+      <div class="kick">Potential outcome</div>
+      <h2>Start with the headline. <span class="m">It’s the smallest change with the biggest range.</span></h2>
+      <div class="outc">
+        <div class="ocard"><img src="img/couple.jpg" alt=""><div class="eyebrow">Run together</div><div class="t">Three paywalls that answer the ad, with your own proof next to the button.</div><div class="nums"><div><b>+15–20%</b><span>purchases, from the goal-named paywall</span></div><div><b>+5–10%</b><span>ARPU, from the Best value badge</span></div></div><div class="c">Adapty’s ranges across subscription apps, not measured lift for MyMental.</div></div>
+        <div class="docs">
+          <div class="doc"><div class="k">Do this week</div><p>Fix the broken price line under “Start my plan” and give the 1-month plan one name across the paywall, the site and the App Store.</p></div>
+          <div class="doc"><div class="k">Then</div><p>Ship three paywall variants in Flow Builder: Mary · ex, Sageo · ex, Sageo · desire. Route each Meta campaign to its own.</p></div>
+          <div class="doc"><div class="k">And measure</div><p>Purchases per install by campaign, and the share of the 6-month plan. Keep today’s paywall as the control.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="endcta">
+    <h2>See the three paywalls <span class="m">on three phones, side by side.</span></h2>
+    <div class="row"><button class="btn pri" data-open="proto">Open the prototype</button><a class="btn ghost" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+  </div>
+  <div class="wrap fn">
+    <p><i>Impact ranges are Adapty’s expected effect from teardowns and A/B tests across subscription apps — not measured lift for MyMental AI.</i></p>
+    <p>Sources, read on 18 December 2026. Ads: Meta Ad Library, exact-phrase search “mymentalapp” (~2,400 results), pages “Mary from MyMental AI GURU” and “Marcus from MyMental AI GURU”; ad links point to quiz.mymentalapp.com (/sageo/, /my-mental-quiz_2 and its -es and -tr versions). Atlas had no ad creatives for mymentalapp.com and no live Apple Ads terms in the last 30 days. Paywall, prices and onboarding: the iOS app, captured 18 December 2026 (EUR storefront). Plan prices and the “Best value” 24-week plan: mymentalapp.com/#pricing. Store products and ratings: App Store DE and US listings (rating 1.0 from 2 and 3 ratings). Guru approval and starter counts (94% · 15,532 men, 92% · 18,712 women): your “Choose your Guru” screen; 34,244 = 15,532 + 18,712. Mary’s background (18 years, 10,000+ women, 40+ countries): your App Store description. Evan’s and Daniel’s quotes: reviews on mymentalapp.com. Discounts: €29.99 ÷ €59.99 = 50%; €34.99 ÷ €84.99 = 41% → −59%; €54.99 ÷ €127.99 = 43% → −57%, as your paywall shows.</p>
+  </div>
+</main>
+
+<!-- ═══════════ PROTOTYPE ═══════════ -->
+<main class="view" id="v-proto">
+  <div class="wrap proto-head">
+    <div class="kick">Prototype · three Meta ads</div>
+    <h1>Three ads. <span class="m">Three paywalls.</span></h1>
+    <p class="sub">Each phone came from a different Meta ad. Move through the steps together, or tap anything on a phone — every one is live.</p>
+    <div class="toolbar">
+      <div class="seg" id="theme"><button class="on" data-t="dk">Dark</button><button data-t="lt">Light</button></div>
+      <button class="tbtn" id="reset">↺ Reset phones</button>
+      <button class="tbtn walk" data-walk>▶ 30-second walkthrough</button>
+    </div>
+  </div>
+  <div class="stepbar" id="stepbar">
+    <button class="arr" id="prev" aria-label="Previous step">‹</button>
+    <div class="steps" id="steps"></div>
+    <button class="arr" id="next" aria-label="Next step">›</button>
+  </div>
+  <div class="capline" id="capline"></div>
+  <div class="trio" id="trio"></div>
+  <div class="dots" id="dots"></div><div class="dotname" id="dotname"></div>
+  <div class="wrap">
+    <div class="icards" id="icards"></div>
+    <div class="qrc">
+      <img class="qr" src="img/qr.svg" alt="QR code to this prototype">
+      <div><h3>Try it on your phone</h3><p>Scan to open the three paywalls full-screen. Swipe between phones.</p><a class="btn pri" href="https://calendly.com/d/cty4-37z-zqj" target="_blank" rel="noopener">Book a demo</a></div>
+    </div>
+  </div>
+</main>
+
+<div class="dcap" id="dcap"><button class="x" id="dcapx" aria-label="Stop">×</button><div class="tx" id="dcaptx"></div><div class="bar"><i id="dcapbar"></i></div></div>
+<div class="finger" id="finger"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var BUILD='b1';
+(function(){if(location.protocol.indexOf('http')!==0)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){var m=h.match(/var BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!sessionStorage.getItem('mm-r-'+m[1])){sessionStorage.setItem('mm-r-'+m[1],1);location.reload()}}).catch(function(){})})();
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+var TH='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v11M15 5.9 14 10h5.8a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 4 3.9Z"/></svg>';
+var CK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>';
+
+/* ── toast ── */
+var tT;function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(function(){e.classList.remove('on')},2600)}
+
+/* ── views ── */
+function showView(v,noUrl){$$('.view').forEach(function(e){e.classList.toggle('on',e.id==='v-'+v)});$$('.nav .tab').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});VIEW=v;window.scrollTo({top:0});if(!noUrl)syncUrl();if(v==='proto')layoutDots()}
+var VIEW='over';
+$$('.nav .tab').forEach(function(b){b.onclick=function(){showView(b.dataset.v)}});
+$$('[data-open]').forEach(function(b){b.onclick=function(){showView('proto');setStep(2)}});
+
+/* ── hero: stars + hook ticker (their loader: stars, a quote) ── */
+(function(){var c=$('#stars'),x=c.getContext('2d'),S=[],W,H,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;S=[];for(var i=0;i<110;i++)S.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*devicePixelRatio,p:Math.random()*6.28,v:(Math.random()*.12+.03)*devicePixelRatio})}
+function fr(t){x.clearRect(0,0,W,H);S.forEach(function(s){var a=.25+.55*(.5+.5*Math.sin(s.p+t/900));x.fillStyle='rgba(220,215,255,'+a+')';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();if(!red){s.y-=s.v;if(s.y<0){s.y=H;s.x=Math.random()*W}}});requestAnimationFrame(fr)}
+rs();addEventListener('resize',rs);requestAnimationFrame(fr)})();
+(function(){var H=[["If he said it’s over.","Meta ad · Mary from MyMental AI GURU · Nov 2026"],["💔 Still thinking about your ex?","Meta ad · Marcus from MyMental AI GURU · 8 languages"],["Make her miss you again — even if she said she’s done.","Meta ad · Marcus from MyMental AI GURU · Nov 2026"],["87% of men say intimacy starts changing once they stop guessing.","Meta ad · Marcus from MyMental AI GURU · Jul 2026"],["¿Sigues pensando en tu ex?","Meta ad · Spanish · Aug 2026"],["まだ元カノのことを考えていますか？","Meta ad · Japanese · Nov 2026"]],i=0,h=$('#tk-hook'),m=$('#tk-meta');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+setInterval(function(){i=(i+1)%H.length;h.style.opacity=m.style.opacity=0;setTimeout(function(){h.textContent=H[i][0];m.textContent=H[i][1];h.style.opacity=m.style.opacity=1},450)},3400)})();
+
+/* ── data ── */
+var GOALS={
+ mary:[
+  {id:'winback',lab:'Win him back',chip:'From the ad: “If he said it’s over.”',h:'Get your ex back.',h2:'Not “give him space.” A plan for what actually happened between you.',
+   ben:[['i-eye','Clarity','See why it ended: the patterns behind the breakup, not just the last fight.'],['i-pin','Your next move','When to reach out, what to say, and what to stop doing while you wait.'],['i-magnet','Magnetism','Build confidence and show up as yourself, so he sees who he walked away from.'],['i-goal','Your Goal','Move toward a relationship where you feel chosen, valued, and treated with care and respect.']]},
+  {id:'miss',lab:'Make him miss me',chip:'Your goal: “Make him miss me”',h:'Make him miss you.',h2:'Mary reads what happened and tells you what to do next, and what not to.',
+   ben:[['i-eye','Clarity','Understand what he misses and what pushed him away.'],['i-magnet','Magnetism','Express your natural attraction without chasing.'],['i-pin','Your next move','A step-by-step plan for the next days, adjusted as he reacts.'],['i-goal','Your Goal','Move toward a relationship where you feel chosen, valued, and treated with care and respect.']]},
+  {id:'spark',lab:'Rekindle the spark',chip:'Your goal: “Rekindle the spark”',h:'Rekindle the spark.',h2:'For the relationship you already have: passion, closeness, feeling loved again.',
+   ben:[['i-eye','Clarity','Why the passion faded and what keeps you feeling like roommates.'],['i-magnet','Magnetism','Bring back the energy between you, in Mary’s method of feminine energy.'],['i-pin','Small steps','Simple things to try this week, adjusted after every conversation.'],['i-goal','Your Goal','Move toward a relationship where you feel chosen, valued, and treated with care and respect.']]},
+  {id:'attract',lab:'Attract the right man',chip:'Your goal: “Attract the right man”',h:'Attract a strong man of your choice.',h2:'Today’s headline. It fits this goal, so we keep it here.',
+   ben:[['i-eye','Clarity','Understand the patterns behind your past dating experiences and get clearer about the kind of man who is right for you.'],['i-magnet','Magnetism','Build confidence, express your natural attraction, and show up as yourself when meeting new people.'],['i-pin','Dating Strategy','Explore where to meet compatible men, how to recognize genuine interest, and how to date with intention.'],['i-goal','Your Goal','Move toward a relationship where you feel chosen, valued, and treated with care and respect.']]},
+  {id:'marry',lab:'Get married',chip:'Your goal: “Get married”',h:'Move toward marriage.',h2:'When you’re together but not moving forward, Mary helps you see why.',
+   ben:[['i-eye','Clarity','What’s holding the relationship where it is.'],['i-pin','The conversation','How and when to talk about the future without pressure.'],['i-magnet','Magnetism','Feel chosen, and act from there.'],['i-goal','Your Goal','Move toward a relationship where you feel chosen, valued, and treated with care and respect.']]}
+ ],
+ sageo:[
+  {id:'ex',lab:'Reconnect with your ex',chip:'From the ad: “Still thinking about your ex?”',h:'Make her miss you again.',h2:'Even if she said she’s done. Sageo reads why it ended and builds your next steps.',
+   ben:[['i-eye','Clarity','Why she pulled away: cause, effect, your next step.'],['i-pin','Stop the mistakes','No midnight texts. No “just checking in.” No advice everyone gives you.'],['i-magnet','Rebuild yourself','Boundaries, communication, and calm instead of desperate behaviour.'],['i-goal','Your Goal','Reconnect with your ex, with respect on both sides.']],
+   rev:['After two weeks, she reached out first. After a month, we were back together — but this time with respect on both sides.','Evan, 29 · review on mymentalapp.com']},
+  {id:'desire',lab:'Reconnect emotionally and physically',chip:'From the ad: “87% of men say intimacy starts changing…”',h:'Rebuild desire, without pressure.',h2:'A step-by-step plan for your situation, from the man who reads what’s under the surface.',
+   ben:[['i-eye','Clarity','What changed between you, and why trying harder can push her further away.'],['i-magnet','Desire','Rebuild attraction without guessing and without pressure.'],['i-pin','Strategy','A step-by-step plan for YOUR situation, adjusted after every session.'],['i-goal','Your Goal','Reconnect emotionally and physically.']],
+   rev:['Sageo explained patterns I’ve been repeating since my early twenties. Why I panic when someone pulls away.','Daniel, 32 · review on mymentalapp.com']}
+ ]};
+var GURU={mary:{nm:'Mary AI GURU',av:'img/mary-av.png',proof:'92% · 18,712 women started',sec:'What you’ll work on with Mary',
+   rev:['Mary is built on the method of a real relationship expert with 18 years of experience, who has guided 10,000+ women from 40+ countries.','From your App Store description']},
+  sageo:{nm:'Sageo AI GURU',av:'img/sageo-av.png',proof:'94% · 15,532 men started',sec:'What you’ll work on with Sageo',rev:null}};
+var PH=[
+ {id:'mary',g:'mary',goal:'winback',ring:'#F4A3C7',ad:'mary',page:'Mary from MyMental AI GURU',hook:'If he said it’s over. If he told you he’s done. If he says he “needs space.” Read this before you do anything else.',src:'Meta ad · “If he said it’s over.”',lab:['Mary · win him back','A woman who just got dumped. Her paywall talks about getting him back, not meeting someone new.']},
+ {id:'ex',g:'sageo',goal:'ex',ring:'#9875FA',ad:'space',page:'Marcus from MyMental AI GURU',hook:'💔 Still thinking about your ex? It’s not too late to fix things.',src:'Meta ad · “Still thinking about your ex?”',lab:['Sageo · win her back','Your biggest ad group. The paywall repeats the ad’s own words and shows Evan’s story.']},
+ {id:'desire',g:'sageo',goal:'desire',ring:'#4ADE80',ad:'men87',page:'Marcus from MyMental AI GURU',hook:'87% of men say intimacy starts changing once they stop guessing. Rebuild desire without pressure.',src:'Meta ad · “87% of men say intimacy…”',lab:['Sageo · rekindle desire','A man still in the relationship. No dating strategy: desire, distance, and a plan.']}];
+var PLANS=[['€29.99 for 1 month','then €59.99 per month','-50%'],['€34.99 for 3 months','then €84.99 every 3 months','-59%'],['€54.99 for 6 months','then €127.99 every 6 months','-57%']];
+var STEPS=[{id:'ad',t:'The ad',cap:'Each phone starts on the Meta ad that brought the person in. Tap <b>Learn more</b> to jump to their paywall.'},
+ {id:'today',t:'Today',cap:'<b>Your paywall today</b>, as we reached it on Mary’s path: “attract a strong man of your choice.” We didn’t reach Sageo’s paywall, so all three phones show Mary’s.',today:true},
+ {id:'pw',t:'Your paywall',cap:'<b>Proposed.</b> Each phone opens on the paywall its ad promised. Change the goal under a phone, tap a plan, scroll, press Start my plan.'},
+ {id:'app',t:'In the app',cap:'After purchase, the chat opens with the Guru, who already knows the goal from the paywall.'}];
+var IDEAS=[
+ {t:'Open the paywall on the ad’s promise',p:'Today Mary’s paywall says “attract a strong man of your choice”, even for a woman whose ad began “If he said it’s over.” Proposed: one headline per ad, in the ad’s own words: “Get your ex back.”, “Make her miss you again.”, “Rebuild desire, without pressure.”',o:'CR +15–20%',st:2,hl:'head',kept:'Kept: the Guru card, the glow, the Gentium headline.'},
+ {t:'Put your 94% next to the button',p:'Your Guru picker shows “94% · 15,532 men started” and “92% · 18,712 women started”. The paywall shows nothing. Proposed: that line under the headline, plus Evan’s or Daniel’s words from your site where they match the ad.',o:'CR +10–15%',st:2,hl:'proof',kept:'Kept: your thumbs-up pill, as it looks on the picker.'},
+ {t:'Mark the 6-month plan “Best value”',p:'mymentalapp.com marks the €54.99 plan “Best value”. The app shows three equal cards. Proposed: the same badge on the 6-month card; the 1-month plan stays pre-selected.',o:'CR +5–12% · ARPU +5–10%',st:2,hl:'plans',kept:'Kept: your three plans, prices and green discount tags.'},
+ {t:'Fix the price line under “Start my plan”',p:'It reads “€29.99 for the first {1, plural, =1{1 month} other{1 1}}, then 59,99 €/month”, and the Mary card shows the same raw code. Proposed: “€29.99 for the first month, then €59.99/month. Auto-renews; cancel anytime.”',o:'CR +3–8%',st:2,hl:'legal',kept:'Kept: your terms, privacy and restore links.'},
+ {t:'Lead with the work that fits the goal',p:'“What you’ll work on with Mary” lists Clarity, Magnetism, Dating Strategy: right for meeting someone new, wrong for winning someone back. Proposed: the same four rows, rewritten for the goal, with your icons.',o:'CR +3–8%',st:2,hl:'bens',kept:'Kept: your four icons and “Your Goal” wording.'}];
+
+/* ── per-phone state ── */
+var COL=PH.map(function(p){return {scr:'ad',goal:p.goal,plan:0}});
+var CUR=0,THEME='dk';
+
+function goalOf(i){var g=PH[i].g;return GOALS[g].filter(function(x){return x.id===COL[i].goal})[0]||GOALS[g][0]}
+function sb(dark){return '<div class="p-island"></div><div class="p-sb" style="color:'+(dark?'#fff':'inherit')+'"><span>15:50</span><span class="ic3"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".4"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.5a9 9 0 0 1 6.4 2.6l1.1-1.1A10.6 10.6 0 0 0 8 1 10.6 10.6 0 0 0 .5 4l1.1 1.1A9 9 0 0 1 8 2.5Zm0 3.2a5.8 5.8 0 0 1 4.1 1.7l1.1-1.1a7.4 7.4 0 0 0-10.4 0l1.1 1.1A5.8 5.8 0 0 1 8 5.7Zm0 3.2c.7 0 1.3.3 1.8.7L8 11.4 6.2 9.6c.5-.4 1.1-.7 1.8-.7Z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><rect x="25" y="4" width="2" height="5" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>'}
+
+function adHTML(i){var p=PH[i],g=GURU[p.g];return '<section class="scr p-ad"><video class="pv" src="img/ad-'+p.ad+'.mp4" poster="img/ad-'+p.ad+'.jpg" autoplay muted loop playsinline></video><div class="shade"></div><div class="scr-top">'+sb(true)+'</div>'+
+ '<div class="top"><img src="'+g.av+'" alt=""><div><b>'+p.page+'</b><span>Sponsored</span></div></div><div class="reels">Reels</div>'+
+ '<div class="rail"><div><i>♡</i></div><div><i>💬</i></div><div><i>➤</i></div></div>'+
+ 
+ '<div class="cta"><div><small>QUIZ.MYMENTALAPP.COM</small><b>💜 Click below and start today.</b></div><button data-act="learn">Learn more</button></div></section>'}
+
+function planHTML(i,proposed){var on=COL[i].plan;return PLANS.map(function(pl,k){return '<button class="p-plan'+(k===on?' on':'')+'" data-act="plan" data-k="'+k+'">'+(proposed&&k===2?'<span class="bv">Best value</span>':'')+'<span class="rd">'+CK+'</span><span><b>'+pl[0]+'</b><small>'+pl[1]+'</small></span><span class="off">'+pl[2]+'</span></button>'}).join('')}
+function alsoHTML(){return '<div class="p-also" data-fb="list-icon-cards"><div><img src="img/i-chat.png" alt=""><b>Chat 24/7</b><span>Voice &amp; images</span></div><div><img src="img/i-journal.png" alt=""><b>Journal</b><span>Your reflections</span></div><div><img src="img/i-dream.png" alt=""><b>Dream journal</b><span>AI interpretations</span></div></div>'}
+
+function todayHTML(i){var B=GOALS.mary[3].ben;return '<section class="scr p-pw"><div class="p-glow"></div><div class="scr-top">'+sb(true)+'</div><div class="scr-body"><div class="p-inner">'+
+ '<div class="p-gcard"><div class="av"><img src="img/mary-av.png" alt=""><i></i></div><div><div class="nm">Mary AI GURU</div><div class="ds">24/7 advisor by text and voice</div></div><div class="pr">€29.99<small>{1, plural, =1{first month} other{first 1 1}}</small></div></div>'+
+ '<div class="p-h" style="margin-top:22px">Get access to MARY AI GURU</div><div class="p-h2">and attract a strong man of your choice</div>'+
+ '<div class="p-sec">What you’ll work on with Mary</div>'+B.map(function(b){return '<div class="p-ben"><img src="img/'+b[0]+'.png" alt=""><div><b>'+b[1]+'</b><span>'+b[2]+'</span></div></div>'}).join('')+
+ '<div class="p-sec">Also included</div>'+alsoHTML()+'<div class="p-plans">'+planHTML(i,false)+'</div>'+
+ '<div class="p-note">'+(i?'Mary’s paywall, as we reached it on 18 Dec 2026. We didn’t reach Sageo’s paywall; if it shares this template, the same changes apply.':'Today, as we reached it on Mary’s path on 18 Dec 2026, after the quiz.')+'</div></div></div>'+
+ '<div class="scr-foot p-foot"><button class="p-cta" data-act="buy0">Start my plan</button><div class="p-legal">€29.99 for the first <span class="bug">{1, plural, =1{1 month} other{1 1}}</span>, then 59,99 €/month<br>Auto-renews; cancel anytime.</div><div class="p-links">Terms &amp; Conditions <span>and</span> Privacy Policy<br><span style="color:#ddd">Restore Purchases</span></div></div></section>'}
+
+function pwHTML(i){var p=PH[i],g=GURU[p.g],G=goalOf(i),rev=G.rev||g.rev;return '<section class="scr p-pw'+(p.g==='sageo'?' sg':'')+'" data-proposed><div class="p-glow" data-fb="image"></div><div class="scr-top">'+sb(true)+'</div><div class="scr-body"><div class="p-inner">'+
+ '<div class="p-gcard" data-fb="stack"><div class="av"><img src="'+g.av+'" alt=""><i></i></div><div><div class="nm">'+g.nm+'</div><div class="ds">24/7 advisor by text and voice</div></div><div class="pr">€29.99<small>first month</small></div></div>'+
+ '<div data-fb="badge"><span class="p-chipsrc">'+G.chip+'</span></div>'+
+ '<div data-fb="text" data-hl="head"><div class="p-h">'+G.h+'</div><div class="p-h2">'+G.h2+'</div></div>'+
+ '<div data-fb="ue-social-proof" data-hl="proof"><span class="p-proof">'+TH+g.proof+'</span></div>'+
+ '<div data-fb="list-icons" data-hl="bens"><div class="p-sec">'+g.sec+'</div>'+G.ben.map(function(b){return '<div class="p-ben"><img src="img/'+b[0]+'.png" alt=""><div><b>'+b[1]+'</b><span>'+b[2]+'</span></div></div>'}).join('')+'</div>'+
+ '<div data-fb="list-icon-cards"><div class="p-sec">Also included</div>'+alsoHTML().replace(' data-fb="list-icon-cards"','')+'</div>'+
+ '<div class="p-plans" data-fb="prod-vertical-list" data-hl="plans">'+planHTML(i,true)+'</div>'+
+ (rev?(rev[1].indexOf('review')>-1?'<div class="p-rev" data-fb="ue-review"><div class="st">★★★★★</div><p>“'+rev[0]+'”</p><small>'+rev[1]+'</small></div>':'<div class="p-rev" data-fb="text"><p>'+rev[0]+'</p><small>'+rev[1]+'</small></div>'):'')+
+ '</div></div><div class="scr-foot p-foot" data-fb="footer" data-hl="legal"><button class="p-cta" data-fb="btn-base" data-act="buy">Start my plan</button><div class="p-legal" data-fb="text">'+PLANS[COL[i].plan][0].replace(' for ',' for the first ').replace('1 month','month').replace('3 months','3 months').replace('6 months','6 months')+', then '+PLANS[COL[i].plan][1].replace('then ','')+'.<br>Auto-renews; cancel anytime.</div><div class="p-links" data-fb="btn-links">Terms &amp; Conditions <span>and</span> Privacy Policy<br><span style="color:inherit">Restore Purchases</span></div></div></section>'}
+
+function appHTML(i){var p=PH[i],g=GURU[p.g],G=goalOf(i),nm=p.g==='mary'?'Mary':'Sageo',pr=p.g==='mary'?'his':'her';return '<section class="scr p-chat"><div class="scr-top">'+sb(false)+'<div class="hd"><span style="font-size:22px">‹</span><img src="'+g.av+'" alt=""><b>'+nm+'</b><span class="plan">☰ My plan</span></div></div><div class="scr-body">'+
+ '<div class="p-goal">Your goal: <b>'+G.lab+'</b> — from the paywall you just bought on.</div><div class="day">Today</div>'+
+ '<div class="p-msg">Just speak from the heart<ul><li>Your exact age and your partner’s age</li><li>How did it start and when did the problems begin?</li><li>How did it end? (what happened + key moments)</li><li>What have you tried to rebuild the emotional connection and how did '+(p.g==='mary'?'he':'she')+' react?</li><li>What do you want most right now?</li></ul><div class="by"><img src="'+g.av+'" alt="">'+nm+' · now</div></div></div>'+
+ '<div class="scr-foot"><div class="p-inbar">Message '+nm+'…<span class="mic">🎙</span></div><div class="p-tabbar"><div><i>☉</i>Guru</div><div class="on"><i>💬</i>Chats</div><div><i>✎</i>Diary</div><div><i>▤</i>Library</div></div></div></section>'}
+
+function screenHTML(i){var s=COL[i].scr;return s==='ad'?adHTML(i):s==='today'?todayHTML(i):s==='pw'?pwHTML(i):appHTML(i)}
+
+/* ── render ── */
+function build(){var t=$('#trio');t.innerHTML=PH.map(function(p,i){var G=GOALS[p.g];return '<div class="col" data-i="'+i+'"><div class="src"><span class="dot" style="background:'+p.ring+'"></span><span class="t">'+p.src+'</span></div>'+
+ '<div class="phwrap"><span class="badge pr">PROPOSED</span><div class="phone" style="--ring:'+p.ring+'"><div class="scr-host" id="host'+i+'"></div></div>'+(i===1?'<div class="hint" id="hint">Tap anything — every phone is live</div>':'')+'</div>'+
+ '<div class="lab2"><div class="u">'+p.lab[0]+'</div><p>'+p.lab[1]+'</p></div>'+
+ '<div class="pick"><label for="g'+i+'">Their goal ('+(p.g==='mary'?'Mary’s quiz':'Sageo on your site')+')</label><select id="g'+i+'" data-i="'+i+'">'+G.map(function(x){return '<option value="'+x.id+'"'+(x.id===COL[i].goal?' selected':'')+'>'+x.lab+'</option>'}).join('')+'</select></div></div>'}).join('');
+ $$('#trio select').forEach(function(s){s.onchange=function(){var i=+s.dataset.i;COL[i].goal=s.value;var G=goalOf(i);$('.col[data-i="'+i+'"] .src .t').textContent=(G.chip.indexOf('From the ad')===0?PH[i].src:'Meta ad → picked “'+G.lab+'”');if(COL[i].scr!=='pw'){COL[i].scr='pw'}draw(i,true);hideHint();toast('Paywall rewritten for “'+G.lab+'”.')}});
+ PH.forEach(function(p,i){draw(i)});
+ $('#dots').innerHTML=PH.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('');
+ $('#trio').addEventListener('scroll',layoutDots,{passive:true});
+}
+function draw(i,keep){var h=$('#host'+i),b=$('.scr-body',h),top=keep&&b?b.scrollTop:0;h.innerHTML=screenHTML(i);var nb=$('.scr-body',h);if(nb&&keep)nb.scrollTop=top;
+ var ph=h.parentElement,wr=ph.parentElement,isT=COL[i].scr==='today';ph.classList.toggle('istoday',isT);ph.style.setProperty('--ring',isT||COL[i].scr==='ad'&&false?'transparent':PH[i].ring);
+ var bd=$('.badge',wr);bd.className='badge '+(isT?'td':'pr');bd.textContent=isT?'TODAY':COL[i].scr==='ad'?'THE AD':'PROPOSED';
+ $$('video',h).forEach(function(v){v.muted=true;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})});}
+function layoutDots(){var t=$('#trio');if(!t)return;var cols=$$('.col',t),c=t.scrollLeft+t.clientWidth/2,best=0,bd=1e9;cols.forEach(function(e,i){var m=e.offsetLeft+e.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i}});$$('#dots i').forEach(function(d,i){d.classList.toggle('on',i===best)});$('#dotname').textContent=PH[best].lab[0]}
+
+/* ── step bar ── */
+function buildSteps(){$('#steps').innerHTML=STEPS.map(function(s,k){return '<button class="stp'+(s.today?' is-today':'')+'" data-k="'+k+'"><span class="ck">✓</span>'+(k+1)+' · '+s.t+'</button>'}).join('');$$('#steps .stp').forEach(function(b){b.onclick=function(){setStep(+b.dataset.k);hideHint()}})}
+function setStep(k,o){k=Math.max(0,Math.min(STEPS.length-1,k));CUR=k;var s=STEPS[k];
+ COL.forEach(function(c,i){c.scr=s.id;c.plan=0;if(!(o&&o.keepGoals))c.goal=PH[i].goal;var sel=$('#g'+i);if(sel)sel.value=c.goal;var src=$('.col[data-i="'+i+'"] .src .t');if(src)src.textContent=PH[i].src;draw(i)});
+ $$('#steps .stp').forEach(function(b,j){b.classList.toggle('on',j===k);b.classList.toggle('past',j<k)});
+ $('#prev').disabled=k===0;$('#next').disabled=k===STEPS.length-1;
+ $('#capline').innerHTML='Step '+(k+1)+' of '+STEPS.length+' · '+s.cap;
+ var a=$('#steps .stp.on');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});
+ syncUrl()}
+$('#prev').onclick=function(){setStep(CUR-1);hideHint()};$('#next').onclick=function(){setStep(CUR+1);hideHint()};
+document.addEventListener('keydown',function(e){if(VIEW!=='proto'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'){setStep(CUR+1);hideHint()}if(e.key==='ArrowLeft'){setStep(CUR-1);hideHint()}});
+$('#reset').onclick=function(){setStep(CUR);toast('All three phones are back to their ad’s persona.')};
+
+/* ── first-visit hint ── */
+function hideHint(){var h=$('#hint');if(h)h.remove();try{sessionStorage.setItem('mm-hint','1')}catch(e){}}
+try{if(sessionStorage.getItem('mm-hint'))setTimeout(hideHint,0)}catch(e){}
+
+/* ── taps inside phones ── */
+$('#trio').addEventListener('click',function(e){var col=e.target.closest('.col');if(!col)return;var i=+col.dataset.i;if(e.target.closest('.phone'))hideHint();var a=e.target.closest('[data-act]');if(!a){
+   if(e.target.closest('.p-ad')){COL[i].scr='pw';draw(i);toast('Web quiz → install → the paywall this ad promised.');}return}
+ var act=a.dataset.act;
+ if(act==='learn'){COL[i].scr='pw';draw(i);toast('Web quiz → install → the paywall this ad promised.')}
+ else if(act==='plan'){COL[i].plan=+a.dataset.k;draw(i,true)}
+ else if(act==='buy'){toast('Apple’s purchase sheet opens. Then straight into the chat.');setTimeout(function(){COL[i].scr='app';draw(i)},900)}
+ else if(act==='buy0'){toast('Today: the same purchase, after “attract a strong man of your choice”.')}
+});
+
+/* ── theme ── */
+$$('#theme button').forEach(function(b){b.onclick=function(){THEME=b.dataset.t;$$('#theme button').forEach(function(x){x.classList.toggle('on',x===b)});$$('.phone').forEach(function(p){p.classList.toggle('lt',THEME==='lt')});if(THEME==='lt')toast('Light mode is approximated from your onboarding’s light screens.')}});
+
+/* ── ideas ── */
+function ideaRows(){$('#idea-rows').innerHTML=IDEAS.map(function(d,n){return '<button class="idea" data-n="'+n+'"><span class="no">0'+(n+1)+'</span><span><h3>'+d.t+'</h3><p>'+d.p+'</p><span class="oc">'+d.o+'</span></span><span class="go">See it on the phones →</span></button>'}).join('');
+ $('#icards').innerHTML=IDEAS.map(function(d,n){return '<button class="ic" data-n="'+n+'"><div class="k">Idea '+(n+1)+' of 5 <span>On step '+(d.st+1)+' · '+STEPS[d.st].t+'</span></div><h4>'+d.t+'</h4><p>'+d.p+'</p><span class="oc">'+d.o+'</span><div class="kept">'+d.kept+'</div></button>'}).join('');
+ $$('.idea,.ic').forEach(function(b){b.onclick=function(){showIdea(+b.dataset.n)}})}
+var IDEA=null;
+function showIdea(n){var d=IDEAS[n];IDEA=n;if(VIEW!=='proto')showView('proto',true);setStep(d.st);IDEA=n;syncUrl();hideHint();
+ $('#capline').innerHTML='Idea '+(n+1)+' · shown on step '+(d.st+1)+' · <b>'+d.t+'</b>';
+ setTimeout(function(){var st=$('#stepbar');window.scrollTo({top:$('#trio').getBoundingClientRect().top+scrollY-170,behavior:'smooth'});
+  PH.forEach(function(_,i){var h=$('#host'+i),el=$('[data-hl="'+d.hl+'"]',h),b=$('.scr-body',h);if(!el)return;if(b&&b.contains(el))b.scrollTo({top:Math.max(0,el.offsetTop-160),behavior:'smooth'});setTimeout(function(){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')},500)})},120)}
+
+/* ── overview ad buttons ── */
+$$('[data-adopen]').forEach(function(b){b.onclick=function(){var i=+b.dataset.adopen;showView('proto');setStep(2);setTimeout(function(){var c=$('.col[data-i="'+i+'"]');c.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});var p=$('.phone',c);p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse')},150)}});
+
+/* ── url state ── */
+function syncUrl(){var q=new URLSearchParams();if(VIEW==='proto'){q.set('view','proto');q.set('step',CUR+1);if(IDEA!==null)q.set('idea',IDEA+1)}var u=location.pathname+(q.toString()?'?'+q:'');history.replaceState(null,'',u);IDEA=null}
+
+/* ── walkthrough ── */
+var W={on:false,tm:[]};
+function fing(el,press){var f=$('#finger');if(!el)return;var r=el.getBoundingClientRect();f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';f.classList.add('on');if(press){setTimeout(function(){f.classList.add('press')},450);setTimeout(function(){f.classList.remove('press')},650)}}
+function cap(t,p){$('#dcaptx').textContent=t;$('#dcapbar').style.width=p+'%';$('#dcapbar').style.transition='width .5s'}
+function stopWalk(){W.on=false;W.tm.forEach(clearTimeout);W.tm=[];$('#dcap').classList.remove('on');$('#finger').classList.remove('on')}
+function startWalk(){stopWalk();W.on=true;showView('proto');hideHint();setStep(0);$('#dcap').classList.add('on');var t0=performance.now();
+ var mid=function(){return $('#host1')};var at=function(ms,fn){W.tm.push(setTimeout(function(){if(W.on)fn()},ms))};
+ window.scrollTo({top:$('#trio').getBoundingClientRect().top+scrollY-200,behavior:'smooth'});
+ at(200,function(){cap('Three Meta ads: Mary’s “If he said it’s over”, Sageo’s “Still thinking about your ex?”, and “87% of men…”.',6)});
+ at(2600,function(){fing($('[data-act="learn"]',mid()),true)});
+ at(3200,function(){window.scrollTo({top:$('#trio').getBoundingClientRect().top+scrollY-150,behavior:'smooth'});setStep(1);cap('Today Mary’s paywall says “attract a strong man of your choice”. No ex, no plan.',22)});
+ at(4300,function(){PH.forEach(function(_,i){var b=$('.scr-body',$('#host'+i));b&&b.scrollTo({top:520,behavior:'smooth'})})});
+ at(6800,function(){fing($('#steps .stp[data-k="2"]'),true)});
+ at(7400,function(){setStep(2);cap('Proposed: each paywall opens on its ad’s promise, in the ad’s own words.',40)});
+ at(8600,function(){fing($('[data-hl="head"]',mid()),false)});
+ at(10200,function(){cap('Your own 94% and a matching review from your site sit right under it.',55);fing($('[data-hl="proof"]',mid()),false)});
+ at(12000,function(){PH.forEach(function(_,i){var b=$('.scr-body',$('#host'+i)),p=$('[data-hl="plans"]',$('#host'+i));b&&p&&b.scrollTo({top:p.offsetTop-260,behavior:'smooth'})});cap('Same plans and prices. The 6-month plan carries “Best value”, as on your site.',68)});
+ at(13800,function(){var p=$('.p-plan[data-k="2"]',mid());fing(p,true);setTimeout(function(){if(W.on&&p)p.click()},550)});
+ at(15400,function(){var p=$('.p-plan[data-k="0"]',mid());fing(p,true);setTimeout(function(){if(W.on&&p)p.click()},550)});
+ at(17000,function(){window.scrollBy({top:140,behavior:'smooth'});setTimeout(function(){fing($('.p-legal',mid()),false)},450);cap('The price line reads like a sentence again.',80)});
+ at(18800,function(){fing($('[data-act="buy"]',mid()),true);setTimeout(function(){if(W.on){$('[data-act="buy"]',mid()).click()}},550)});
+ at(20600,function(){setStep(3);cap('After purchase: the chat with Sageo, who already knows the goal.',100)});
+ at(23600,function(){console.log('walkthrough ms',Math.round(performance.now()-t0));stopWalk();toast('That’s the whole idea. Tap through any phone yourself.')});}
+$$('[data-walk]').forEach(function(b){b.onclick=startWalk});$('#dcapx').onclick=stopWalk;
+
+/* ── boot ── */
+buildSteps();build();ideaRows();
+(function(){var q=new URLSearchParams(location.search),v=q.get('view')||q.get('open');if(v==='proto'){showView('proto',true);var st=+(q.get('step')||1)-1;setStep(isNaN(st)?0:st);var id=q.get('idea');if(id)setTimeout(function(){showIdea(+id-1)},300)}else{setStep(0);history.replaceState(null,'',location.pathname)}})();
+</script>
+</body>
+</html>
